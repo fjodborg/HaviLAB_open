@@ -1,0 +1,7 @@
+HaviLAB Python Backend
+Copyright 2026 HaviLAB contributors
+
+This notice applies to the HaviLAB Python backend, not to the browser
+frontend, the renderer, or the legacy Rust backend. Third-party
+dependencies, native runtimes, and pretrained models retain their own
+licenses.

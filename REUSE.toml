@@ -1,0 +1,13 @@
+version = 1
+
+[[annotations]]
+path = [
+    "src/havilab_backend/*.py",
+    "tests/*.py",
+    "pyproject.toml",
+    "README.md",
+    "uv.lock",
+    "REUSE.toml",
+]
+SPDX-FileCopyrightText = "2026 HaviLAB contributors"
+SPDX-License-Identifier = "Apache-2.0"
