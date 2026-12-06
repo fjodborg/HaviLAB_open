@@ -1,1 +1,56 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=releases/3155290772-18663350311/"><title>HaviLAB</title></head><body><a href="releases/3155290772-18663350311/">Open HaviLAB</a></body></html>
+<!doctype html>
+<html lang="en">
+    <head>
+        <base href="/HaviLAB_open/" />
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>HaviLAB</title>
+        <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="192x192"
+            href="icons/icon-192x192.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="512x512"
+            href="icons/icon-512x512.png"
+        />
+        <link
+            rel="apple-touch-icon"
+            sizes="192x192"
+            href="icons/icon-192x192.png"
+        />
+        <link rel="manifest" href="manifest.json" />
+        
+        
+        
+        
+        <link rel="license" href="FRONTEND-EULA.md" />
+        
+        <!-- Stylesheet -->
+        <link rel="stylesheet" href="/HaviLAB_open/style-9e00d46e4430101.css" integrity="sha384-nI7YA/avvTuYOLElWNCf2b3/gkYBikfo8nCYv9T9VuGQn2OZBmZD6MFtmwbO9wMz"/>
+        <!-- Main application WASM (library target) -->
+        <!-- wasm-opt disabled: older wasm-opt versions don't support bulk-memory operations -->
+        
+<script type="module">
+import init, * as bindings from '/HaviLAB_open/hvat_leptos-5d638cd90322250.js';
+const wasm = await init({ module_or_path: '/HaviLAB_open/hvat_leptos-5d638cd90322250_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+        <!-- Image decoder Web Worker (separate WASM binary for async image decoding) -->
+        <!-- data-loader-shim creates an auto-generated wrapper that initializes the WASM module -->
+        
+    <link rel="modulepreload" href="/HaviLAB_open/hvat_leptos-5d638cd90322250.js" crossorigin="anonymous" integrity="sha384-mmDvqWDs5CHc7hq+b0oW6wfuoNRNlKCTi0bEIHcfcS0jp9FpFI4dIcV1pYBBdvtu"><link rel="preload" href="/HaviLAB_open/hvat_leptos-5d638cd90322250_bg.wasm" crossorigin="anonymous" integrity="sha384-ttE/d5ro8WQRGsRCVkUW+dB6vSYM+JUyoXAQmf0nhrihP9oNg6+HtL8VbH86K8Nl" as="fetch" type="application/wasm"></head>
+    <body>
+        <div id="app" class="loading"></div>
+    </body>
+</html>

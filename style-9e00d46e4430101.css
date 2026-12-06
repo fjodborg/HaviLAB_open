@@ -3648,3 +3648,180 @@ textarea {
 .integrity-locked-hint {
     font-size: 0.9rem;
 }
+
+/* Hosted invite-only auth */
+.hosted-auth-gate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 24px;
+    overflow-y: auto;
+    background: #1a1a2e;
+    color: var(--text-primary);
+}
+
+.hosted-auth-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(460px, 100%);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+}
+
+.hosted-auth-brand {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.hosted-auth-card h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.hosted-auth-hint {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.hosted-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hosted-auth-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.hosted-auth-form input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-app);
+    color: var(--text-primary);
+    font: inherit;
+}
+
+.hosted-auth-form input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.hosted-auth-submit {
+    padding: 10px 14px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #111827;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hosted-auth-submit:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.hosted-auth-message {
+    min-height: 18px;
+    margin: 0;
+    color: #ff8a8a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.hosted-auth-message.hosted-auth-ok {
+    color: #8de2a8;
+}
+
+.hosted-auth-error {
+    margin: 0;
+    color: #ff8a8a;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.hosted-auth-link {
+    align-self: flex-start;
+    color: var(--accent-strong);
+    font-size: 12px;
+}
+
+.hosted-session-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 16px;
+    padding: 8px 14px;
+    border-bottom: 1px solid #d69b2d;
+    background: #4b3512;
+    color: #ffe2a8;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.hosted-session-action {
+    padding: 5px 10px;
+    border: 1px solid #ffe2a8;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: #ffe2a8;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hosted-session-action:hover {
+    background: rgba(255, 226, 168, 0.12);
+}
+
+.hosted-auth-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    overflow-y: auto;
+    background: rgba(10, 14, 22, 0.82);
+}
+
+.hosted-auth-overlay .hosted-auth-gate {
+    min-height: 100%;
+    background: transparent;
+}
+
+.hosted-auth-link-button {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent-strong);
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.hosted-auth-backend {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
