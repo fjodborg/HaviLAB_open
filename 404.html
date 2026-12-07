@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <base href="/HaviLAB_open/" />
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>HaviLAB</title>
+        <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="192x192"
+            href="icons/icon-192x192.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="512x512"
+            href="icons/icon-512x512.png"
+        />
+        <link
+            rel="apple-touch-icon"
+            sizes="192x192"
+            href="icons/icon-192x192.png"
+        />
+        <link rel="manifest" href="manifest.json" />
+        
+        
+        
+        
+        <link rel="license" href="FRONTEND-EULA.md" />
+        
+        <!-- Stylesheet -->
+        <link rel="stylesheet" href="/HaviLAB_open/style-9e00d46e4430101.css" integrity="sha384-nI7YA/avvTuYOLElWNCf2b3/gkYBikfo8nCYv9T9VuGQn2OZBmZD6MFtmwbO9wMz"/>
+        <!-- Main application WASM (library target) -->
+        <!-- wasm-opt disabled: older wasm-opt versions don't support bulk-memory operations -->
+        
+<script type="module">
+import init, * as bindings from '/HaviLAB_open/hvat_leptos-a9c2cf58243af4ce.js';
+const wasm = await init({ module_or_path: '/HaviLAB_open/hvat_leptos-a9c2cf58243af4ce_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+        <!-- Image decoder Web Worker (separate WASM binary for async image decoding) -->
+        <!-- data-loader-shim creates an auto-generated wrapper that initializes the WASM module -->
+        
+    <link rel="modulepreload" href="/HaviLAB_open/hvat_leptos-a9c2cf58243af4ce.js" crossorigin="anonymous" integrity="sha384-68H/X1fSCxTVMujgZsssHrRc/jYmkBq4q9MEm82SQdscarScWrcgtJgg9WeUaV3M"><link rel="preload" href="/HaviLAB_open/hvat_leptos-a9c2cf58243af4ce_bg.wasm" crossorigin="anonymous" integrity="sha384-FaUvtzyX5gPQ+AK1KjaajEq6JtZJLEq105RKcmutxxpC+xsm4ssQkKexNEjvA7iI" as="fetch" type="application/wasm"></head>
+    <body>
+        <div id="app" class="loading"></div>
+    </body>
+</html>
