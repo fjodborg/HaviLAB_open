@@ -36,8 +36,8 @@
         <!-- wasm-opt disabled: older wasm-opt versions don't support bulk-memory operations -->
         
 <script type="module">
-import init, * as bindings from '/HaviLAB_open/hvat_leptos-a1eb5e6c56b91c30.js';
-const wasm = await init({ module_or_path: '/HaviLAB_open/hvat_leptos-a1eb5e6c56b91c30_bg.wasm' });
+import init, * as bindings from '/HaviLAB_open/hvat_leptos-123f33b3fe2ca735.js';
+const wasm = await init({ module_or_path: '/HaviLAB_open/hvat_leptos-123f33b3fe2ca735_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -49,7 +49,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
         <!-- Image decoder Web Worker (separate WASM binary for async image decoding) -->
         <!-- data-loader-shim creates an auto-generated wrapper that initializes the WASM module -->
         
-    <link rel="modulepreload" href="/HaviLAB_open/hvat_leptos-a1eb5e6c56b91c30.js" crossorigin="anonymous" integrity="sha384-Ca9Qy6xFmkzyFldXcz3/G5EUU14YVDH/WfPKZJ6bZjmyPWDWxtI62fte2wdyE7GL"><link rel="preload" href="/HaviLAB_open/hvat_leptos-a1eb5e6c56b91c30_bg.wasm" crossorigin="anonymous" integrity="sha384-tnZI9P3GUrOimqnXnAu47TnVYzqyZyIdoBAMZDofDPH+VwPWmic/KLagRMZrpcTe" as="fetch" type="application/wasm"></head>
+    <link rel="modulepreload" href="/HaviLAB_open/hvat_leptos-123f33b3fe2ca735.js" crossorigin="anonymous" integrity="sha384-ihdOzpNvzR3bePAD0gaSpyRjIivDX+xfx8649T6TujB4rRIbMAk3oLIFfMyyfAyU"><link rel="preload" href="/HaviLAB_open/hvat_leptos-123f33b3fe2ca735_bg.wasm" crossorigin="anonymous" integrity="sha384-5ioiVT8WaB10QoxuzKAJNXRAI2NEUec7eqMFNc3G5+T74VJo8nJzfcrlN48Fx+JG" as="fetch" type="application/wasm"></head>
     <body>
         <div id="app" class="loading"></div>
     </body>
