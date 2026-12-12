@@ -12,7 +12,7 @@
 
 const SCOPE_PATH = self.location.pathname.replace(/\/sw\.js$/, "/");
 const CACHE_PREFIX = `hvat-${SCOPE_PATH.replace(/[^A-Za-z0-9]+/g, "-")}-`;
-const CACHE_NAME = `${CACHE_PREFIX}pages-3184294069-18872881313`;
+const CACHE_NAME = `${CACHE_PREFIX}pages-3189313107-18909656711`;
 const SHELL = ["./", "./index.html", "./manifest.json"];
 const ASSET_EXTENSIONS = [
     ".css",
