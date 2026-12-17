@@ -1,0 +1,124 @@
+/* ==========================================================================
+   chrome.css — Top bar, tab strip, spectral rule, status bar, zoom and global indicators.
+   Loaded after the files before it in index.html; do not reorder.
+   ========================================================================== */
+
+/* TopBar */
+.hvat-topbar {
+    justify-content: space-between;
+}
+
+.topbar-zoom {
+    display: flex;
+    align-items: center;
+    margin: 0 16px;
+}
+
+.topbar-download-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 320px;
+}
+
+.topbar-download-progress-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.topbar-download-progress-bar {
+    width: 120px;
+    height: 8px;
+    accent-color: var(--accent);
+}
+
+/* TopBar buttons - better visibility */
+
+.hvat-topbar .thaw-button:hover {
+    background: var(--border-strong);
+    border-color: var(--border-strong);
+}
+
+/* Tab Bar */
+.tab-bar {
+    border-bottom: 1px solid var(--border);
+}
+
+.tab-button {
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+/* Zoom controls */
+.zoom-display {
+    color: var(--text-primary);
+    font-size: 14px;
+    margin-right: 12px;
+}
+
+.zoom-label {
+    color: var(--text-secondary);
+}
+
+.zoom-value {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.zoom-hint {
+    display: none; /* Hide hint in topbar, shown via hotkeys */
+}
+
+.zoom-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+/* Zoom controls in topbar - horizontal layout */
+.zoom-controls-horizontal {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar-zoom .zoom-display {
+    margin-right: 0;
+}
+
+.topbar-zoom .zoom-buttons {
+    margin-top: 0;
+}
+
+.zoom-btn {
+    padding: 6px 12px;
+    background: var(--border);
+    color: var(--text-primary);
+    border: 1px solid var(--bg-hover);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    min-width: 40px;
+}
+
+.zoom-btn:hover {
+    background: var(--bg-hover);
+}
+
+/* Streaming indicator - uses fixed position at bottom of viewport to avoid layout shifts */
+.streaming-indicator {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 12px;
+    background: color-mix(in srgb, var(--success-soft) 90%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+    border-radius: var(--radius-sm);
+    color: var(--success);
+    font-size: 13px;
+    text-align: center;
+    z-index: 100;
+    pointer-events: none;
+}

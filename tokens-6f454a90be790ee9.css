@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Application tokens
+   The palette and type source. `theme.rs` maps Thaw onto these names;
+   `theme.test.rs` checks contrast, the stage mirror and that every var()
+   reference used anywhere in styles/ is declared here (comments included).
+
+   Daylight is the default palette. Graphite and Refined field override only
+   the palette; shape, type and the stage stay shared. `[data-theme]` is set on
+   <html> by the bootstrap script in index.html and kept in sync by app.rs.
+   ========================================================================== */
+
+:root {
+    /* Shared shape and type. The modern bridge in modern.css applies these to
+       the instrument-era selectors; fold that file into the area files when
+       the theme migration finishes. */
+    --radius-sm: 7px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --font-ui:
+        "Inter",
+        "Segoe UI",
+        Roboto,
+        "Helvetica Neue",
+        "DejaVu Sans",
+        Arial,
+        sans-serif;
+    --font-mono:
+        "SFMono-Regular",
+        Consolas,
+        "DejaVu Sans Mono",
+        "Liberation Mono",
+        monospace;
+    --font-prose:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
+    /* Dark image stage, used by the dark palettes. Daylight overrides it with
+       a light stage. ThemeChoice::stage_rgb in theme.rs mirrors each
+       palette's value. */
+    --stage-bg: #0f172a;
+    --stage-grid: rgba(255, 255, 255, 0.06);
+    /* Hairline grid on the empty stage. */
+    --stage-grid-line: color-mix(in srgb, var(--border-soft) 55%, transparent);
+    /* Identity: spectral ramp and band colours. */
+    --spectral-1: #df5b3a;
+    --spectral-2: #e3a04a;
+    --spectral-3: #b9c46b;
+    --spectral-4: #5b9272;
+    --spectral-5: #3f7288;
+    --spectral-6: #6a5b8f;
+}
+
+/* Daylight — the default. Light chrome, light image stage, teal action accent. */
+[data-theme="daylight"] {
+    color-scheme: light;
+    --stage-bg: #e4e9ef;
+    --stage-grid: rgba(23, 34, 48, 0.1);
+    --stage-grid-line: rgba(23, 34, 48, 0.08);
+    --bg-app: #eef2f6;
+    --bg-header: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-surface-raised: #f7f9fb;
+    --bg-hover: #eef3f8;
+    --border: #dde4ec;
+    --border-soft: #e8edf3;
+    --border-strong: #7a899d;
+    --track: #cbd5e1;
+    --text-primary: #172230;
+    --text-secondary: #344054;
+    --text-muted: #5f6b7a;
+    --text-disabled: #98a2b3;
+    --accent: #0b7d70;
+    --accent-strong: #08665b;
+    --accent-pressed: #064e45;
+    --accent-soft: rgba(11, 125, 112, 0.1);
+    --on-accent: #ffffff;
+    --selection: #b45309;
+    --selection-soft: rgba(180, 83, 9, 0.1);
+    --danger-soft: rgba(180, 35, 24, 0.1);
+    --success-soft: rgba(6, 118, 71, 0.1);
+    --success: #067647;
+    --warning: #b54708;
+    --danger: #b42318;
+    --band-r: #c2410c;
+    --band-g: #4d7c0f;
+    --band-b: #0e7490;
+    --annotation: #ff8a5c;
+    --topbar-rule: linear-gradient(90deg, #0b7d70, #22b8a6 55%, #f3ca7d);
+}
+
+/* Graphite — neutral dark chrome with a blue action accent. */
+[data-theme="graphite"] {
+    color-scheme: dark;
+    --bg-app: #0c1016;
+    --bg-header: #121821;
+    --bg-surface: #121821;
+    --bg-surface-raised: #17202b;
+    --bg-hover: #1d2835;
+    --border: #263241;
+    --border-soft: #1e2937;
+    --border-strong: #5c7088;
+    --track: #334155;
+    --text-primary: #e8eef5;
+    --text-secondary: #c3cedb;
+    --text-muted: #8e9cad;
+    --text-disabled: #6b7889;
+    --accent: #6ea8fe;
+    --accent-strong: #8bbaff;
+    --accent-pressed: #4f8fe8;
+    --accent-soft: rgba(110, 168, 254, 0.13);
+    --on-accent: #08111f;
+    --selection: #f6c667;
+    --selection-soft: rgba(246, 198, 103, 0.1);
+    --danger-soft: rgba(251, 113, 133, 0.12);
+    --success-soft: rgba(74, 222, 128, 0.12);
+    --success: #4ade80;
+    --warning: #f6c667;
+    --danger: #fb7185;
+    --band-r: #ff7f59;
+    --band-g: #cbd879;
+    --band-b: #83bdc9;
+    --annotation: #ffb18d;
+    --topbar-rule: linear-gradient(90deg, #6ea8fe, #8b5cf6);
+}
+
+/* Refined field — the spectral identity with modern type and shape. */
+[data-theme="field"] {
+    color-scheme: dark;
+    --bg-app: #0c1a15;
+    --bg-header: #11231c;
+    --bg-surface: #11231c;
+    --bg-surface-raised: #172e25;
+    --bg-hover: #1d382d;
+    --border: #29473a;
+    --border-soft: #203b30;
+    --border-strong: #628270;
+    --track: #36584a;
+    --text-primary: #f4f0e5;
+    --text-secondary: #d4dfd5;
+    --text-muted: #a7bbad;
+    --text-disabled: #809689;
+    --accent: #f3ca7d;
+    --accent-strong: #ffdf9e;
+    --accent-pressed: #d9ad5d;
+    --accent-soft: rgba(243, 202, 125, 0.12);
+    --on-accent: #152019;
+    --selection: #f3ca7d;
+    --selection-soft: rgba(243, 202, 125, 0.1);
+    --danger-soft: rgba(240, 124, 134, 0.12);
+    --success-soft: rgba(93, 211, 158, 0.12);
+    --success: #5dd39e;
+    --warning: #f2c66d;
+    --danger: #f07c86;
+    --band-r: #ff7f59;
+    --band-g: #cbd879;
+    --band-b: #83bdc9;
+    --annotation: #ffb18d;
+    --topbar-rule: linear-gradient(
+        90deg,
+        #df5b3a,
+        #e3a04a,
+        #b9c46b,
+        #5b9272,
+        #3f7288,
+        #6a5b8f
+    );
+}

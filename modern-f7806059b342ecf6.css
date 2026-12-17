@@ -1,0 +1,1510 @@
+/* ==========================================================================
+   modern.css — theme migration bridge.
+   Loaded last. The instrument layer still owns most selectors; this file
+   replaces its square, monospace, text-first chrome with the shared modern
+   shape and type required by the Daylight, Graphite and Refined-field themes.
+   Fold these rules into the area files before retiring this bridge.
+   ========================================================================== */
+
+html[data-theme] .hvat-topbar {
+    height: auto;
+    min-height: 52px;
+    padding: 0 8px;
+    gap: 12px;
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--border);
+}
+
+html[data-theme] .hvat-topbar::after {
+    display: none;
+}
+
+html[data-theme] .topbar-left {
+    gap: 6px;
+}
+
+html[data-theme] .topbar-sep {
+    display: none;
+}
+
+html[data-theme] .topbar-title {
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+html[data-theme] .topbar-title::before {
+    content: "H";
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(145deg, var(--accent), var(--accent-strong));
+    color: var(--on-accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+html[data-theme] .tab-bar {
+    gap: 2px;
+}
+
+html[data-theme] .tab-button {
+    height: 30px;
+    padding: 0 8px;
+    border: 0;
+    border-bottom: 0;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html[data-theme] .tab-button:hover {
+    background: var(--bg-surface-raised);
+    color: var(--text-primary);
+}
+
+html[data-theme] .tab-button.active {
+    position: relative;
+    background: var(--accent-soft);
+    color: var(--text-primary);
+    border-bottom-color: transparent;
+}
+
+html[data-theme] .tab-button.active::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: -11px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+html[data-theme] .topbar-center {
+    align-items: flex-end;
+}
+
+html[data-theme] .topbar-meta {
+    align-items: center;
+    max-width: 240px;
+    height: 30px;
+    padding: 0 11px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-surface-raised);
+    gap: 8px;
+}
+
+html[data-theme] .topbar-filename {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+html[data-theme] .topbar-dirty {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html[data-theme] .topbar-dirty::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+html[data-theme] .topbar-right {
+    gap: 4px;
+}
+
+html[data-theme] .topbar-divider {
+    width: 1px;
+    height: 22px;
+    margin: 0 4px;
+    background: var(--border);
+}
+
+html[data-theme] .topbar-right .thaw-button.topbar-icon-action {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    padding: 0;
+    color: var(--text-muted);
+}
+
+html[data-theme] .topbar-right .thaw-button.topbar-icon-action:disabled {
+    background: transparent;
+    color: var(--text-disabled);
+    opacity: 0.6;
+}
+
+html[data-theme] .topbar-icon-action .line-icon,
+html[data-theme] .topbar-menu .icon-button .line-icon {
+    width: 16px;
+    height: 16px;
+}
+
+html[data-theme] .topbar-right .thaw-button--primary {
+    margin: 0 2px 0 4px;
+    padding: 0 14px;
+    font-weight: 600;
+}
+
+html[data-theme] .thaw-button {
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+html[data-theme] .thaw-button:hover:not(:disabled) {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+html[data-theme] .thaw-button--primary {
+    border-color: transparent;
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+html[data-theme] .thaw-button--primary:hover:not(:disabled) {
+    background: var(--accent-strong);
+    color: var(--on-accent);
+}
+
+html[data-theme] .thaw-button--primary:disabled {
+    background: var(--accent-soft);
+    color: var(--text-disabled);
+    opacity: 0.8;
+}
+
+html[data-theme] .thaw-button--subtle {
+    color: var(--text-muted);
+}
+
+html[data-theme] .icon-button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+}
+
+html[data-theme] .topbar-menu-panel {
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface-raised);
+    box-shadow: 0 18px 44px color-mix(in srgb, black 22%, transparent);
+}
+
+html[data-theme] .menu-item,
+html[data-theme] .menu-item-shell .thaw-button {
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+}
+
+html[data-theme] .menu-field-label {
+    letter-spacing: 0;
+}
+
+/* Connection state in the top bar ---------------------------------------- */
+html[data-theme] .status-connection {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+html[data-theme] .status-connection:has(.status-dot--online) {
+    color: var(--success);
+}
+
+html[data-theme] .status-connection:has(.status-dot--error) {
+    color: var(--danger);
+}
+
+/* Sidebar ---------------------------------------------------------------- */
+html[data-theme] .hvat-sidebar,
+html[data-theme] .hvat-right-sidebar {
+    width: 266px;
+    min-width: 266px;
+    background: var(--bg-surface);
+    border-color: var(--border);
+}
+
+html[data-theme] .sidebar-content {
+    padding: 11px 11px 12px;
+    scrollbar-color: var(--border) transparent;
+}
+
+html[data-theme] .hvat-right-sidebar .sidebar-content {
+    padding: 12px 12px 18px;
+}
+
+html[data-theme] .hvat-sidebar h3,
+html[data-theme] .collapsible-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+html[data-theme] .hvat-sidebar label,
+html[data-theme] .field-label,
+html[data-theme] .settings-label {
+    letter-spacing: 0;
+}
+
+html[data-theme] .collapsible-section,
+html[data-theme] .sidebar-section {
+    margin-bottom: 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+html[data-theme] .hvat-sidebar .collapsible-section,
+html[data-theme] .hvat-right-sidebar .collapsible-section {
+    margin-bottom: 8px;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+html[data-theme] .hvat-right-sidebar .collapsible-section {
+    margin-bottom: 14px;
+}
+
+html[data-theme] .collapsible-header {
+    align-items: center;
+    gap: 7px;
+    min-height: 26px;
+    padding: 0 9px;
+    border-radius: var(--radius-sm);
+}
+
+html[data-theme] .collapsible-header:hover {
+    background: transparent;
+}
+
+html[data-theme] .collapsible-title {
+    margin: 0;
+    line-height: 16px;
+}
+
+html[data-theme] .collapsible-header:hover .collapsible-title {
+    color: var(--text-primary);
+}
+
+/* Expanded sections read as quiet group headings; a chevron only marks
+   collapsed sections so they still look openable. */
+html[data-theme] .collapsible-icon {
+    display: inline-flex;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+html[data-theme] .collapsible-section:not(.collapsed) > .collapsible-header > .collapsible-icon {
+    display: none;
+}
+
+html[data-theme] .collapsible-content,
+html[data-theme] .hvat-sidebar .collapsible-content,
+html[data-theme] .hvat-right-sidebar .collapsible-content {
+    padding: 2px 0 0;
+}
+
+html[data-theme] .hvat-right-sidebar .collapsible-header {
+    min-height: 24px;
+    margin-bottom: 7px;
+    padding: 0;
+}
+
+html[data-theme] .hvat-right-sidebar .collapsible-title {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html[data-theme] .hvat-right-sidebar .collapsible-section.collapsed {
+    padding-top: 6px;
+    border-top: 1px solid var(--border-soft);
+}
+
+html[data-theme] .hvat-right-sidebar .collapsible-section.collapsed .collapsible-header {
+    margin-bottom: 0;
+    padding: 0 9px;
+}
+
+html[data-theme] .hvat-right-sidebar .collapsible-section.collapsed .collapsible-title {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+html[data-theme] .section-badge {
+    min-width: 19px;
+    height: 19px;
+    margin-left: 0;
+    padding: 0 6px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-surface-raised);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 17px;
+    text-align: center;
+    text-transform: none;
+}
+
+html[data-theme] .section-badge:empty {
+    display: none;
+}
+
+/* Left-rail headings carry their count as right-aligned metadata. */
+html[data-theme] .hvat-sidebar .section-badge {
+    min-width: 0;
+    height: auto;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+html[data-theme] .hvat-sidebar .collapsible-section:has(.project-panel) {
+    position: relative;
+    margin-bottom: 11px;
+    padding: 9px 10px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface-raised);
+}
+
+html[data-theme] .hvat-sidebar .collapsible-section:has(.project-panel) .collapsible-header {
+    min-height: 22px;
+    padding: 0;
+}
+
+html[data-theme] .hvat-sidebar .collapsible-section:has(.project-panel) .collapsible-title {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: none;
+}
+
+html[data-theme] .hvat-sidebar .collapsible-section:has(.project-panel) .collapsible-content {
+    padding-top: 6px;
+}
+
+html[data-theme] .project-panel {
+    gap: 8px;
+}
+
+html[data-theme] .hvat-sidebar .server-browser {
+    gap: 6px;
+}
+
+/* Connection state sits as a pill in the project card heading. */
+html[data-theme] .project-panel .server-status-line {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--bg-hover);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html[data-theme] .project-panel .server-status-line:has(.status-dot--online) {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+html[data-theme] .project-panel .server-status-line:has(.status-dot--error) {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+html[data-theme] .project-panel .server-status-line .status-dot {
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+}
+
+html[data-theme] .server-url-row {
+    gap: 6px;
+}
+
+html[data-theme] .server-url-row .server-url-connected,
+html[data-theme] .server-url-row .server-url-input {
+    flex: 1 0 100%;
+    min-height: 28px;
+    height: auto;
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+}
+
+html[data-theme] .server-url-row .server-reset-btn,
+html[data-theme] .server-url-row .connect-btn {
+    flex: 1 1 0;
+    min-height: 26px;
+    height: 26px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-raised);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+html[data-theme] .server-url-row .server-reset-btn:hover,
+html[data-theme] .server-url-row .connect-btn:hover:not(:disabled) {
+    border-color: var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+}
+
+html[data-theme] .server-workspace-storage {
+    gap: 3px;
+    padding-top: 7px;
+    border-top: 1px solid var(--border-soft);
+}
+
+html[data-theme] .server-workspace-label,
+html[data-theme] .server-storage-details > summary {
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+/* Keyboard shortcuts: a navigation row with its key. */
+html[data-theme] .hvat-sidebar .sidebar-shortcuts {
+    margin: 0 0 8px;
+    padding: 0;
+}
+
+html[data-theme] .hvat-sidebar .sidebar-shortcuts-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    height: 30px;
+    padding: 0 9px;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html[data-theme] .hvat-sidebar .sidebar-shortcuts-button:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+html[data-theme] .sidebar-shortcuts-icon {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    color: var(--text-muted);
+}
+
+html[data-theme] .sidebar-shortcuts-label {
+    flex: 1;
+    text-align: left;
+}
+
+html[data-theme] .hvat-sidebar .sidebar-shortcuts kbd,
+html[data-theme] .tool-button .tool-key {
+    min-width: 19px;
+    height: 19px;
+    margin-left: auto;
+    padding: 0 5px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 17px;
+    text-align: center;
+}
+
+html[data-theme] .line-icon {
+    width: 15px;
+    height: 15px;
+}
+
+html[data-theme] .tool-buttons {
+    gap: 2px;
+}
+
+html[data-theme] .tool-button {
+    position: relative;
+    gap: 9px;
+    height: 30px;
+    padding: 0 9px;
+    border: 0;
+    border-left: 0;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html[data-theme] .tool-button:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+html[data-theme] .tool-button.active {
+    border-left-color: transparent;
+    background: var(--accent-soft);
+    color: var(--text-primary);
+}
+
+html[data-theme] .tool-button.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    bottom: 7px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+html[data-theme] .tool-glyph {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    color: var(--text-muted);
+}
+
+html[data-theme] .tool-button.active .tool-glyph {
+    color: var(--accent);
+}
+
+html[data-theme] .tool-button.active .tool-key {
+    border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
+    color: var(--accent-strong);
+}
+
+/* The active row already shows the tool; keep the live text for assistive
+   technology only. */
+html[data-theme] .tool-hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+html[data-theme] .category-list {
+    gap: 2px;
+}
+
+html[data-theme] .category-row {
+    gap: 2px;
+}
+
+html[data-theme] .category-button {
+    gap: 8px;
+    min-height: 28px;
+    height: 28px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    font-size: 13px;
+}
+
+html[data-theme] .category-button:hover {
+    background: var(--bg-hover);
+}
+
+html[data-theme] .category-button.selected {
+    background: var(--accent-soft);
+    color: var(--text-primary);
+}
+
+html[data-theme] .category-color {
+    width: 9px;
+    height: 9px;
+    margin: 0;
+    border: 0;
+    border-radius: 2px;
+}
+
+html[data-theme] .category-edit-btn {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 5px;
+    color: var(--text-muted);
+}
+
+html[data-theme] .category-edit-btn .line-icon {
+    width: 13px;
+    height: 13px;
+}
+
+html[data-theme] .thaw-button.category-add-btn {
+    justify-content: flex-start;
+    width: 100%;
+    height: 28px;
+    padding: 0 9px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+html[data-theme] .hvat-sidebar .collapsible-content > .thaw-space,
+html[data-theme] .hvat-sidebar .collapsible-content > .thaw-space--vertical {
+    gap: 2px;
+}
+
+html[data-theme] .band-row {
+    grid-template-columns: 16px minmax(0, 1fr) 48px;
+    gap: 9px;
+    min-height: 28px;
+    margin-bottom: 0;
+    padding: 0 9px;
+}
+
+html[data-theme] .slider-control .thaw-slider {
+    --thaw-slider__thumb--size: 11px;
+    --thaw-slider__rail--size: 3px;
+}
+
+/* Thaw's 120 px minimum overflows the compact rail columns; the shared
+   control fills whatever column it is given. */
+html[data-theme] .slider-control .thaw-slider--horizontal {
+    min-width: 0;
+}
+
+html[data-theme] .slider-row[data-tint] .thaw-slider {
+    --thaw-slider__thumb--color: var(--slider-tint);
+}
+
+/* Ring thumbs as in the design study: surface fill, tinted 2px edge. */
+html[data-theme] .slider-control .thaw-slider__thumb {
+    background: var(--bg-surface);
+    box-shadow: inset 0 0 0 2px var(--thaw-slider__thumb--color);
+}
+
+html[data-theme] .band-row .band-letter {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+html[data-theme] .slider-row--inline {
+    grid-template-columns: 70px minmax(0, 1fr) 34px;
+    min-height: 26px;
+    margin-bottom: 0;
+    padding: 0 9px;
+}
+
+html[data-theme] .slider-row > label {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+html[data-theme] .band-row > label {
+    color: var(--slider-tint);
+}
+
+html[data-theme] .slider-value {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+html[data-theme] .hvat-sidebar .reset-button {
+    align-self: flex-start;
+    height: 26px;
+    margin-left: 9px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-raised);
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+html[data-theme] input.band-value {
+    width: 48px;
+    height: 25px;
+    padding: 0 4px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-align: center;
+}
+
+html[data-theme] input.band-value:hover {
+    border-color: var(--border-strong);
+}
+
+html[data-theme] input.band-value:focus {
+    border-color: var(--accent);
+    background: var(--bg-surface);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html[data-theme] .server-url-input,
+html[data-theme] .annotation-format-select,
+html[data-theme] .settings-control select,
+html[data-theme] .upload-picker-subfolder-input {
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-app);
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+html[data-theme] .server-url-input:focus,
+html[data-theme] .annotation-format-select:focus,
+html[data-theme] .settings-control select:focus,
+html[data-theme] .upload-picker-subfolder-input:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html[data-theme] .settings-theme-select {
+    min-width: 160px;
+}
+
+/* Thaw dialogs used to force dark native controls (checkbox, select menus).
+   Let them inherit the selected palette instead. */
+html[data-theme] .thaw-dialog {
+    color-scheme: inherit;
+}
+
+html[data-theme] .thaw-dialog-content:has(.settings-form) {
+    overflow-x: hidden;
+}
+
+html[data-theme] .settings-form {
+    min-width: 0;
+}
+
+html[data-theme] .settings-label {
+    min-width: 0;
+}
+
+html[data-theme] .settings-desc {
+    overflow-wrap: anywhere;
+}
+
+html[data-theme] .settings-title--danger {
+    color: var(--danger);
+}
+
+html[data-theme] .thaw-dialog .thaw-dialog-surface {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    box-shadow: 0 24px 64px color-mix(in srgb, black 30%, transparent);
+}
+
+html[data-theme] .thaw-dialog .thaw-dialog-title {
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+html[data-theme] .thaw-dialog .thaw-dialog-content,
+html[data-theme] .thaw-dialog .thaw-dialog-body {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+html[data-theme] .thaw-dialog .thaw-input {
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-app);
+}
+
+html[data-theme] .thaw-dialog .thaw-input input,
+html[data-theme] .thaw-dialog .thaw-input textarea {
+    padding: 0;
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+/* Panels and stage ------------------------------------------------------- */
+html[data-theme] .hvat-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--stage-bg);
+}
+
+html[data-theme] .stage-toolbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 14px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    min-width: 0;
+}
+
+html[data-theme] .stage-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+html[data-theme] .stage-crumb {
+    color: var(--text-muted);
+    flex: 0 0 auto;
+}
+
+html[data-theme] .stage-crumb-sep {
+    color: var(--border-strong);
+    flex: 0 0 auto;
+}
+
+html[data-theme] .stage-crumb-file {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+html[data-theme] .stage-crumb-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+html[data-theme] .stage-crumb-icon {
+    display: inline-flex;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+    color: var(--text-muted);
+}
+
+html[data-theme] .stage-toolbar-spacer {
+    flex: 1;
+}
+
+html[data-theme] .stage-meta {
+    color: var(--text-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+html[data-theme] .stage-toolbar-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--border);
+    flex: 0 0 auto;
+}
+
+html[data-theme] .stage-zoom {
+    display: flex;
+    align-items: center;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-raised);
+    overflow: hidden;
+    flex: 0 0 auto;
+}
+
+html[data-theme] .stage-zoom-button {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 26px;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+html[data-theme] .stage-zoom-button:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+html[data-theme] .stage-zoom-value {
+    min-width: 48px;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 26px;
+    text-align: center;
+}
+
+html[data-theme] .stage-fit {
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-raised);
+    color: var(--text-secondary);
+    font-size: 12px;
+    flex: 0 0 auto;
+}
+
+html[data-theme] .stage-fit:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+/* Previous/next image group, styled like the zoom group. */
+html[data-theme] .stage-toolbar .image-browser-nav {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+html[data-theme] .stage-toolbar .image-browser-buttons {
+    gap: 0;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-raised);
+    overflow: hidden;
+}
+
+html[data-theme] .stage-toolbar .image-browser-btn {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-muted);
+}
+
+html[data-theme] .stage-toolbar .image-browser-btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+html[data-theme] .stage-toolbar .image-browser-btn .line-icon {
+    width: 14px;
+    height: 14px;
+}
+
+html[data-theme] .stage-toolbar .image-browser-position {
+    min-width: 48px;
+    padding: 0 4px;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 26px;
+    white-space: nowrap;
+}
+
+html[data-theme] .stage-viewport {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--stage-bg);
+}
+
+html[data-theme] .canvas-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--stage-bg);
+}
+
+html[data-theme] .image-browser-thumbnail {
+    border-radius: 6px;
+}
+
+html[data-theme] .thumbnails-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 8px;
+    max-height: 300px;
+    padding: 0;
+}
+
+html[data-theme] .thumbnail-item {
+    aspect-ratio: auto;
+    min-width: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    box-shadow: none;
+}
+
+html[data-theme] .thumbnail-item.current {
+    box-shadow: none;
+}
+
+html[data-theme] .thumbnail-frame {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-hover);
+}
+
+html[data-theme] .thumbnail-item:hover .thumbnail-frame {
+    border-color: var(--border-strong);
+}
+
+html[data-theme] .thumbnail-item.current .thumbnail-frame {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+    outline: 3px solid var(--accent-soft);
+}
+
+html[data-theme] .thumbnail-frame .thumbnail-image,
+html[data-theme] .thumbnail-frame .thumbnail-placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+html[data-theme] .thumbnail-caption {
+    display: block;
+    margin-top: 5px;
+    padding: 0 1px;
+    overflow: hidden;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+html[data-theme] .thumbnail-item.current .thumbnail-caption {
+    color: var(--text-primary);
+}
+
+/* "Upload data" sits between the thumbnails and the project tree. */
+html[data-theme] .images-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+html[data-theme] .images-upload .server-upload-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-raised);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+html[data-theme] .images-upload .server-upload-btn:hover:not(:disabled) {
+    border-color: var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+}
+
+html[data-theme] .images-upload .server-upload-btn:disabled {
+    color: var(--text-disabled);
+    cursor: progress;
+}
+
+html[data-theme] .images-upload .server-upload-status {
+    padding: 6px 9px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+html[data-theme] .thumbnails-tree {
+    gap: 7px;
+    margin-top: 8px;
+    padding-top: 0;
+    border-top: 0;
+}
+
+html[data-theme] .thumbnails-tree-toggle {
+    gap: 8px;
+    height: 34px;
+    padding: 0 9px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-raised);
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+html[data-theme] .thumbnails-tree-toggle:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+html[data-theme] .thumbnails-tree-caret,
+html[data-theme] .thumbnails-tree-icon {
+    display: inline-flex;
+    width: 14px;
+    height: 14px;
+    color: var(--text-muted);
+}
+
+html[data-theme] .thumbnails-tree-caret .line-icon {
+    width: 14px;
+    height: 14px;
+}
+
+html[data-theme] .thumbnails-tree-toggle[aria-expanded="true"] .thumbnails-tree-caret {
+    transform: rotate(90deg);
+}
+
+html[data-theme] .thumbnails-tree-meta {
+    margin-left: auto;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+html[data-theme] .annotations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+html[data-theme] .hvat-right-sidebar .annotation-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 34px;
+    padding: 7px 9px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-raised);
+    text-align: left;
+}
+
+html[data-theme] .hvat-right-sidebar .annotation-item:hover {
+    border-color: var(--border);
+}
+
+html[data-theme] .hvat-right-sidebar .annotation-item.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+html[data-theme] .annotation-item .annotation-color {
+    width: 8px;
+    height: 8px;
+    margin: 0;
+    border: 0;
+    border-radius: 2px;
+}
+
+html[data-theme] .annotation-item .annotation-type {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-secondary);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+html[data-theme] .annotation-item .annotation-details {
+    flex: 0 0 auto;
+    color: var(--text-muted);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+html[data-theme] .canvas-empty-state {
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+}
+
+html[data-theme] .canvas-empty-card {
+    width: min(460px, 100%);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--bg-surface) 94%, transparent);
+    box-shadow: 0 24px 60px color-mix(in srgb, black 30%, transparent);
+    backdrop-filter: blur(8px);
+}
+
+html[data-theme] .canvas-empty-eyebrow {
+    gap: 8px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+html[data-theme] .canvas-empty-eyebrow::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html[data-theme] .canvas-empty-title {
+    margin: 12px 0 6px;
+    color: var(--text-primary);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+html[data-theme] .canvas-empty-body {
+    margin-bottom: 14px;
+    color: var(--text-muted);
+    font-family: var(--font-prose);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+html[data-theme] .canvas-empty-steps {
+    gap: 5px;
+}
+
+html[data-theme] .canvas-empty-steps li {
+    color: var(--text-muted);
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html[data-theme] .canvas-empty-steps li::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+html[data-theme] .canvas-empty-card .license-tldr {
+    margin-top: 16px;
+}
+
+@media (max-width: 1100px) {
+    html[data-theme] .hvat-sidebar,
+    html[data-theme] .hvat-right-sidebar {
+        width: 248px;
+        min-width: 248px;
+    }
+}
+
+@media (max-width: 1200px) {
+    html[data-theme] .hvat-topbar {
+        padding: 8px 12px;
+    }
+
+    html[data-theme] .stage-meta,
+    html[data-theme] .stage-toolbar-sep {
+        display: none;
+    }
+}
+
+@media (max-width: 1050px) {
+    html[data-theme] .stage-crumb:not(.stage-crumb-file),
+    html[data-theme] .stage-crumb-sep {
+        display: none;
+    }
+}
+
+/* Empty panels and toasts ------------------------------------------------- */
+html[data-theme] .annotations-empty,
+html[data-theme] .thumbnails-empty {
+    padding: 12px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+    text-align: center;
+}
+
+html[data-theme] .annotations-empty .annotations-hint,
+html[data-theme] .thumbnails-empty .thumbnails-hint {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Below the top bar and the stage toolbar, and (through
+   --toast-right-inset) left of the right sidebar, so toasts never cover the
+   zoom, Fit, image-navigation or sidebar controls. */
+html[data-theme] .toast-container {
+    top: 108px;
+}
+
+html[data-theme] .error-toast {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    box-shadow: 0 12px 32px color-mix(in srgb, black 18%, transparent);
+}
+
+html[data-theme] .error-toast.toast-info,
+html[data-theme] .error-toast.toast-warning,
+html[data-theme] .error-toast.toast-error {
+    border-left-width: 3px;
+}
+
+html[data-theme] .toast-header {
+    padding: 8px 10px 0;
+    border-bottom: 0;
+}
+
+html[data-theme] .toast-title {
+    color: var(--text-primary);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html[data-theme] .toast-message {
+    padding: 4px 10px 10px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+html[data-theme] .error-toast.toast-info {
+    border-left-color: var(--accent);
+}
+
+html[data-theme] .error-toast.toast-warning {
+    border-left-color: var(--warning);
+}
+
+html[data-theme] .error-toast.toast-error {
+    border-left-color: var(--danger);
+}
+
+/* Remaining legacy buttons (upload picker, downloads, confirm dialogs) get
+   the modern rounded shape. Sidebar-specific buttons keep their own rules. */
+html[data-theme] .connect-btn,
+html[data-theme] .zoom-btn,
+html[data-theme] .dialog-button:not(.sidebar-shortcuts-button) {
+    min-height: 30px;
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-raised);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+html[data-theme] .connect-btn:hover:not(:disabled),
+html[data-theme] .zoom-btn:hover:not(:disabled),
+html[data-theme] .dialog-button:not(.sidebar-shortcuts-button):hover {
+    border-color: var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+}
+
+html[data-theme] .dialog-button.dialog-button--primary {
+    border-color: transparent;
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+html[data-theme] .dialog-button.dialog-button--primary:hover {
+    border-color: transparent;
+    background: var(--accent-strong);
+    color: var(--on-accent);
+}

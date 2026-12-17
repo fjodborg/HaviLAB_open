@@ -1,0 +1,290 @@
+/* ==========================================================================
+   stage.css — GPU canvas, loading and empty states, overlays, drop zone and context menu.
+   Loaded after the files before it in index.html; do not reorder.
+   ========================================================================== */
+
+/* GPU Canvas */
+.gpu-canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.canvas-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Keep the previous frame readable but visually secondary while loading.
+   The stage stays dark in every interface theme; its background matches the
+   GPU clear colour (--stage-bg), and theme.rs keeps the two in sync. */
+#gpu-canvas {
+    display: block;
+    background: var(--stage-bg);
+    transition: filter 120ms ease;
+}
+
+/* The overlay's inline style carries position and cursor, not size. Keep the
+   CSS box equal to the stage so the backing store can scale with the device
+   pixel ratio without changing pointer coordinates. */
+.annotation-overlay {
+    width: 100%;
+    height: 100%;
+}
+
+.gpu-canvas-container.canvas-loading #gpu-canvas {
+    filter: grayscale(0.55) brightness(0.78);
+}
+
+.canvas-loading-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface-raised);
+    box-shadow: none;
+    color: var(--text-primary);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.canvas-loading-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border-strong);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Drop zone */
+.drop-zone-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+.drop-zone-active {
+    outline: 3px dashed var(--accent);
+    outline-offset: -3px;
+}
+
+.drop-zone-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: color-mix(in srgb, var(--bg-surface-raised) 95%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.drop-zone-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 48px;
+    background: color-mix(in srgb, var(--bg-hover) 80%, transparent);
+    border: 2px dashed var(--accent);
+    border-radius: var(--radius-lg);
+}
+
+.drop-zone-icon {
+    font-size: 64px;
+}
+
+.drop-zone-text {
+    font-size: 24px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.drop-zone-hint {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.drop-zone-loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 1001;
+}
+
+.drop-zone-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--bg-hover);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.drop-zone-loading-text {
+    font-size: 16px;
+    color: var(--text-muted);
+}
+
+/* Context menu */
+.context-menu {
+    background: var(--bg-surface-raised);
+    border: 1px solid var(--bg-hover);
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 12px color-mix(in srgb, black 40%, transparent);
+    padding: 4px 0;
+    min-width: 160px;
+    z-index: 1000;
+}
+
+.context-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.1s ease;
+}
+
+.context-menu-item:hover {
+    background: var(--border);
+}
+
+.context-menu-separator {
+    height: 1px;
+    background: var(--bg-hover);
+    margin: 4px 8px;
+}
+
+.context-menu-label {
+    display: block;
+    padding: 6px 12px;
+    color: var(--text-muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.context-menu-submenu {
+    position: relative;
+}
+
+.context-menu-submenu-items {
+    display: flex;
+    flex-direction: column;
+}
+
+.category-item {
+    padding-left: 16px;
+}
+
+.category-color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* SAM Tool Hints */
+.sam-hints {
+    position: fixed;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 16px;
+    background: color-mix(in srgb, var(--bg-app) 92%, transparent);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    z-index: 100;
+    pointer-events: none;
+}
+
+.hint-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.hint-line kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    background: var(--border);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: monospace;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.hint-line.hint-warning {
+    color: var(--warning);
+}
+
+.hint-line.hint-pending {
+    color: var(--warning);
+}
+
+.hint-line.hint-pending::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--warning);
+    border-radius: 50%;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}

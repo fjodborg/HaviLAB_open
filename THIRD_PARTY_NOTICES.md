@@ -6,7 +6,7 @@ upstream notices. Build tools, tests, and first-party HaviLAB code are not liste
 
 ## License overview
 
-- MIT License (189)
+- MIT License (197)
 - Unicode License v3 (16)
 - Apache License 2.0 (6)
 - zlib License (5)
@@ -1180,8 +1180,6 @@ Used by:
 - thiserror 2.0.17
 - typed-builder 0.21.2
 - typed-builder 0.23.2
-- unic-langid-impl 0.9.6
-- unic-langid 0.9.6
 - unicode-ident 1.0.22
 - wasm-streams 0.4.2
 
@@ -1550,11 +1548,11 @@ DEALINGS IN THE SOFTWARE.
 Used by:
 
 - cfg-if 1.0.4
-- js-sys 0.3.83
-- wasm-bindgen-futures 0.4.56
-- wasm-bindgen-shared 0.2.106
-- wasm-bindgen 0.2.106
-- web-sys 0.3.83
+- js-sys 0.3.107
+- wasm-bindgen-futures 0.4.80
+- wasm-bindgen-shared 0.2.130
+- wasm-bindgen 0.2.130
+- web-sys 0.3.107
 
 ```text
 Copyright (c) 2014 Alex Crichton
@@ -1839,7 +1837,19 @@ limitations under the License.
 Used by:
 
 - codee 0.3.5
-- leptos-use 0.17.0
+- leptos-use-document 0.20.0
+- leptos-use-element-bounding 0.20.0
+- leptos-use-element 0.20.0
+- leptos-use-event-listener 0.20.0
+- leptos-use-filters 0.20.0
+- leptos-use-now 0.20.0
+- leptos-use-on-click-outside 0.20.1
+- leptos-use-resize-observer 0.20.0
+- leptos-use-supported 0.20.0
+- leptos-use-watch-with-options 0.20.1
+- leptos-use-window 0.20.1
+- sendwrap-fn 0.20.1
+- wasm-js-macros 0.20.1
 
 ```text
 MIT License
@@ -2053,41 +2063,6 @@ SOFTWARE.
 
 Used by:
 
-- cookie 0.18.1
-
-```text
-Copyright (c) 2017 Sergio Benitez
-Copyright (c) 2014 Alex Crichton
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-```
-
-### MIT License
-
-Used by:
-
 - crc32fast 1.5.0
 
 ```text
@@ -2218,7 +2193,7 @@ SOFTWARE.
 
 Used by:
 
-- deranged 0.5.5
+- deranged 0.5.9
 
 ```text
 Copyright (c) 2024 Jacob Pratt et al.
@@ -2690,7 +2665,6 @@ SOFTWARE.
 Used by:
 
 - gloo-net 0.6.0
-- gloo-timers 0.3.0
 - gloo-utils 0.2.0
 
 [Upstream file](https://raw.githubusercontent.com/rustwasm/gloo/40c6daa612a90a138ba3e3d70804fcbc5ad4911e/LICENSE-MIT).
@@ -3563,10 +3537,10 @@ SOFTWARE.
 
 Used by:
 
-- num-conv 0.1.0
+- num-conv 0.2.2
 
 ```text
-Copyright (c) 2023 Jacob Pratt
+Copyright (c) Jacob Pratt
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -4323,8 +4297,8 @@ SOFTWARE.
 
 Used by:
 
-- time-core 0.1.6
-- time 0.3.44
+- time-core 0.1.9
+- time 0.3.55
 
 ```text
 Copyright (c) Jacob Pratt et al.

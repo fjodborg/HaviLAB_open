@@ -1,0 +1,133 @@
+/* ==========================================================================
+   base.css — Reset, app shell, shared controls and typography.
+   Loaded after the files before it in index.html; do not reorder.
+   ========================================================================== */
+
+/* HaviLAB frontend */
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    scrollbar-color: var(--border-strong) var(--bg-surface);
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+}
+
+/* Loading spinner while WASM loads */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: var(--bg-app);
+    color: var(--text-primary);
+}
+
+.loading::after {
+    content: "Loading HaviLAB...";
+    font-size: 1.5rem;
+}
+
+/* App layout */
+/* Use 100vh instead of 100% because Thaw's ConfigProvider injects wrapper divs
+   that don't have height: 100%, breaking the height chain from #app */
+.hvat-app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+}
+
+.hvat-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.hvat-downloads-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.hvat-downloads-main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+/* Main content area */
+.hvat-main {
+    flex: 1;
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Slider controls */
+
+.slider-row label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+/* One shared owner for slider width and disabled presentation. Every slider
+   renders through components/slider.rs and carries this wrapper. */
+.slider-control {
+    width: 100%;
+    min-width: 0;
+}
+
+.slider-control .thaw-slider {
+    width: 100%;
+}
+
+.settings-control .slider-control {
+    flex: 1 1 auto;
+}
+
+.slider-control:focus-within {
+    border-radius: var(--radius-sm);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.slider-control[inert] {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.slider-control[inert] .thaw-slider {
+    pointer-events: none;
+}
+
+.reset-button {
+    margin-top: 16px;
+    padding: 8px 16px;
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    background: var(--border-strong);
+}

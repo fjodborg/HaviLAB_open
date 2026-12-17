@@ -1,0 +1,1195 @@
+/* ==========================================================================
+   panels.css — Project, server browser, image browser, thumbnails, annotations, downloads, diagnostics.
+   Loaded after the files before it in index.html; do not reorder.
+   ========================================================================== */
+
+/* Right Sidebar */
+.hvat-right-sidebar {
+    width: 280px;
+    min-width: 280px;
+    flex: 0 0 auto;
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--border);
+    overflow: hidden;
+}
+
+/* Thumbnails Panel */
+.thumbnails-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.thumbnails-empty,
+.annotations-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+    text-align: center;
+}
+
+.thumbnails-hint,
+.annotations-hint {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.thumbnails-hint.small,
+.annotations-hint.small {
+    font-size: 13px;
+    color: var(--text-disabled);
+}
+
+.thumbnails-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.current-image-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--border);
+    border-radius: var(--radius-md);
+}
+
+.image-icon {
+    display: flex;
+    width: 24px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+}
+
+.ui-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.image-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.image-name {
+    font-size: 13px;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.image-index {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Collapsible project tree under the thumbnail grid. */
+.thumbnails-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-soft);
+}
+
+.thumbnails-tree-toggle {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.thumbnails-tree-toggle:hover {
+    color: var(--text-primary);
+}
+
+.thumbnails-tree-caret {
+    width: 10px;
+    color: var(--text-muted);
+}
+
+.thumbnails-tree-body {
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.thumbnails-tree-body.hidden {
+    display: none;
+}
+
+/* Thumbnail Grid (for server mode) */
+.thumbnails-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+    /* Rows always fit their tile. With `max-height` and items that have
+       `min-height: 0`, Firefox (per spec) otherwise shrinks auto rows to fit
+       the height, so tiles overlap and a click lands on the tile below. */
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 6px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.thumbnail-item {
+    aspect-ratio: 1;
+    min-width: 0;
+    min-height: 0;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--bg-surface-raised);
+    border: 2px solid transparent;
+    transition:
+        border-color 0.15s ease,
+        transform 0.1s ease;
+}
+
+.thumbnail-item:hover {
+    border-color: var(--border-strong);
+    transform: none;
+}
+
+.thumbnail-item.current {
+    border-color: var(--accent-strong);
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.thumbnail-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail-placeholder {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-disabled);
+}
+
+.thumbnail-placeholder .ui-icon {
+    width: 18px;
+    height: 14px;
+}
+
+/* Files of the running upload, after the project's thumbnails. */
+.thumbnail-item--pending {
+    cursor: default;
+}
+
+.thumbnail-item--pending .thumbnail-frame {
+    position: relative;
+}
+
+.thumbnail-upload-state {
+    position: absolute;
+    inset: auto 0 6px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.thumbnail-item--pending.failed .thumbnail-upload-state {
+    color: var(--danger);
+}
+
+.thumbnail-upload-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--accent);
+    transition: width 0.2s ease;
+}
+
+/* Annotations Panel */
+.annotations-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.annotations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.annotation-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--border);
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    text-align: left;
+    color: var(--text-primary);
+    transition: all 0.15s ease;
+    width: 100%;
+}
+
+.annotation-item:hover {
+    background: var(--bg-hover);
+}
+
+.annotation-item.selected {
+    border-color: var(--accent-pressed);
+    background: var(--bg-hover);
+}
+
+.annotation-color {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.annotation-type {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.annotation-details {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: monospace;
+}
+
+.annotation-category {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Downloads Panel */
+.downloads-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.downloads-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.downloads-summary {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.downloads-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.downloads-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+    text-align: center;
+}
+
+.downloads-hint {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.downloads-hint.small {
+    font-size: 13px;
+}
+
+.downloads-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.download-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface-raised);
+}
+
+.download-item-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.download-item-name {
+    font-size: 13px;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+.download-item-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.download-item-status {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.download-item-status.ready {
+    color: var(--success);
+}
+
+.download-item-status.preparing {
+    color: var(--warning);
+}
+
+.download-item-status.failed {
+    color: var(--danger);
+}
+
+.download-item-error {
+    font-size: 13px;
+    color: var(--danger);
+    word-break: break-word;
+}
+
+.download-item-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* File Tree */
+.file-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.file-tree-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 8px;
+    text-align: center;
+}
+
+.file-tree-hint {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.file-tree-hint.small {
+    font-size: 13px;
+    color: var(--text-disabled);
+}
+
+.file-tree-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.file-tree-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: var(--border);
+    border-radius: var(--radius-sm);
+    cursor: default;
+    font-size: 13px;
+    color: var(--text-secondary);
+    transition: background 0.1s ease;
+}
+
+.file-tree-item.current {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.file-tree-icon {
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.file-tree-name {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-tree-current-marker {
+    color: var(--accent-strong);
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.file-tree-footer {
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+}
+
+.file-tree-count {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* File Tree Folder Styles */
+.file-tree-folder {
+    display: flex;
+    flex-direction: column;
+}
+
+.file-tree-folder-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text-secondary);
+    transition: background 0.1s ease;
+}
+
+.file-tree-folder-header:hover {
+    background: var(--border);
+}
+
+.file-tree-folder-toggle {
+    font-size: 13px;
+    color: var(--text-muted);
+    transition: transform 0.15s ease;
+    width: 12px;
+    text-align: center;
+}
+
+.file-tree-folder-toggle.expanded {
+    transform: rotate(90deg);
+}
+
+.file-tree-folder-icon {
+    font-size: 13px;
+}
+
+.file-tree-folder-name {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+}
+
+.file-tree-folder-children {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Server Browser */
+.server-browser {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.server-url-row {
+    min-width: 0;
+}
+
+.server-upload-btn {
+    width: 100%;
+}
+
+.server-upload-status {
+    padding: 6px 8px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+}
+
+.upload-picker-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: color-mix(in srgb, var(--bg-app) 85%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.upload-picker-modal {
+    width: min(560px, 100%);
+    max-height: min(78vh, 680px);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 16px 36px color-mix(in srgb, black 45%, transparent);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.upload-picker-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.upload-picker-hint {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.upload-picker-section-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.upload-picker-folders {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 2px;
+}
+
+.upload-picker-folder-btn {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    padding: 7px 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.upload-picker-folder-btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-strong);
+}
+
+.upload-picker-folder-btn.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+.upload-picker-subfolder-input {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-app);
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.upload-picker-subfolder-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-soft);
+}
+
+.upload-picker-target {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: var(--radius-md);
+    background: var(--bg-app);
+    border: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.upload-picker-target-label {
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.upload-picker-target-path {
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.upload-picker-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 6px;
+}
+
+.upload-picker-cancel-btn {
+    background: var(--bg-surface-raised);
+}
+
+.upload-picker-cancel-btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+}
+
+.server-url-input {
+    flex: 1 1 100%;
+    min-width: 0;
+    padding: 6px 8px;
+    background: var(--bg-surface-raised);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.server-url-input:focus {
+    outline: none;
+    border-color: var(--accent-pressed);
+}
+
+/* Connected state: plain text keeps the whole host readable instead of
+   clipping it inside a disabled input that shares the row with buttons. */
+.server-url-connected {
+    flex: 1 1 100%;
+    min-width: 0;
+    padding: 0 2px;
+    border-bottom: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.server-url-row .connect-btn {
+    flex: 1 1 0;
+}
+
+.connect-btn {
+    padding: 6px 12px;
+    background: var(--bg-surface-raised);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.connect-btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+}
+
+.connect-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.server-browser .error-message {
+    padding: 6px 8px;
+    background: color-mix(in srgb, var(--danger) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+    border-radius: var(--radius-sm);
+    color: var(--danger);
+    font-size: 13px;
+}
+
+.server-browser .section-header {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.projects-list,
+.images-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.project-item,
+.image-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    background: var(--bg-surface-raised);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.project-item:hover,
+.image-item:hover {
+    background: var(--border);
+}
+
+.project-item.selected {
+    background: var(--bg-hover);
+    border: 1px solid var(--accent-pressed);
+}
+
+.project-name,
+.image-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.project-count,
+.image-format {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-left: 8px;
+}
+
+/* Server image tree styles */
+.server-image-tree {
+    max-height: 200px;
+}
+
+.server-tree-folder {
+    cursor: pointer;
+    user-select: none;
+}
+
+.server-tree-folder-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+}
+
+.server-tree-folder-header:hover {
+    background: var(--border);
+}
+
+.server-tree-folder-toggle {
+    font-size: 10px;
+    color: var(--text-muted);
+    transition: transform 0.15s ease;
+    display: inline-block;
+    width: 12px;
+}
+
+.server-tree-folder-toggle.expanded {
+    transform: rotate(90deg);
+}
+
+.server-tree-folder-icon {
+    font-size: 13px;
+}
+
+.server-tree-folder-name {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.server-tree-image {
+    gap: 4px;
+}
+
+.server-tree-icon {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* Project Panel - Unified Local/Server modes */
+.project-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project-mode-tabs {
+    display: flex;
+    gap: 0;
+    background: var(--bg-surface-raised);
+    border-radius: var(--radius-md);
+    padding: 2px;
+}
+
+.mode-tab {
+    flex: 1;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.mode-tab:hover {
+    color: var(--text-secondary);
+}
+
+.mode-tab.active {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.project-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.local-mode-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.file-tree-container {
+    margin-top: 4px;
+}
+
+.project-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.project-navigation .nav-position {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.project-navigation .nav-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.project-navigation .nav-btn {
+    padding: 8px 16px;
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.15s ease;
+}
+
+.project-navigation .nav-btn:hover:not(:disabled) {
+    background: var(--border-strong);
+}
+
+.project-navigation .nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Image Browser - Unified component for local/server */
+.image-browser {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.image-browser-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 8px;
+    text-align: center;
+}
+
+.image-browser-hint {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.image-browser-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.image-browser-folder {
+    display: flex;
+    flex-direction: column;
+}
+
+.image-browser-folder-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text-secondary);
+    transition: background 0.1s ease;
+}
+
+.image-browser-folder-header:hover {
+    background: var(--border);
+}
+
+.image-browser-folder-toggle {
+    font-size: 13px;
+    color: var(--text-muted);
+    transition: transform 0.15s ease;
+    width: 12px;
+    text-align: center;
+}
+
+.image-browser-folder-toggle.expanded {
+    transform: rotate(90deg);
+}
+
+.image-browser-folder-icon {
+    display: inline-flex;
+    width: 14px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+}
+
+.image-browser-folder-name {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+}
+
+.image-browser-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-secondary);
+    transition: background 0.1s ease;
+}
+
+.image-browser-item:hover {
+    background: var(--bg-hover);
+}
+
+.image-browser-item.current {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.image-browser-icon {
+    display: inline-flex;
+    width: 16px;
+    height: 12px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--text-disabled);
+}
+
+.image-browser-thumbnail {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+    background: var(--bg-surface-raised);
+}
+
+.image-browser-item.has-thumbnail {
+    padding: 4px 8px;
+}
+
+.image-browser-name {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.image-browser-current-marker {
+    color: var(--accent-strong);
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.image-browser-nav {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+}
+
+.image-browser-position {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    min-width: 60px;
+}
+
+.image-browser-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-browser-current-name {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.image-browser-btn {
+    padding: 8px 16px;
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.15s ease;
+}
+
+.image-browser-btn:hover:not(:disabled) {
+    background: var(--border-strong);
+}
+
+.image-browser-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.image-browser-footer {
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+}
+
+.image-browser-count {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Diagnostics Panel (now in sidebar) */
+.diagnostics-panel {
+    padding: 0;
+}
+
+.diagnostics-content {
+    padding: 12px 16px;
+    background: var(--bg-app);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.diagnostics-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.diagnostics-section h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    background: var(--bg-surface);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+}
+
+.status-label {
+    color: var(--text-secondary);
+}
+
+.status-indicator {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.test-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 6px;
+}
+
+.test-buttons .thaw-button {
+    font-size: 13px;
+    padding: 6px 10px;
+    background: var(--border);
+    color: var(--text-primary);
+}
+
+.test-buttons .thaw-button:hover {
+    background: var(--bg-hover);
+}

@@ -1,0 +1,1239 @@
+/* ==========================================================================
+   shell.css — UX shell layer (2026-11): cross-area surfaces, micro-labels and component fixes. Loaded after the area files; fold rules into their area when the style snapshot allows.
+   Loaded after the files before it in index.html; do not reorder.
+   ========================================================================== */
+
+/* ==========================================================================
+   UX shell — header, status bar, onboarding
+   ========================================================================== */
+
+
+html,
+body {
+    background: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 14px;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.hvat-app {
+    background: var(--bg-app);
+}
+
+/* One-row header. The tab row is no longer a separate layout band. */
+.hvat-topbar {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+    align-items: center;
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+/* Spectral ramp: a thin accent under the header, never a background fill. */
+.hvat-topbar::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 4px;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        var(--spectral-1),
+        var(--spectral-2),
+        var(--spectral-3),
+        var(--spectral-4),
+        var(--spectral-5),
+        var(--spectral-6)
+    );
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+
+.topbar-title {
+    flex: 0 0 auto;
+}
+
+.topbar-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.topbar-filename {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.topbar-filename--empty {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.topbar-right .thaw-button {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.topbar-right .thaw-button:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.topbar-right .thaw-button:disabled {
+    color: var(--text-muted);
+    opacity: 0.45;
+}
+
+.tab-bar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.tab-list {
+    display: flex;
+    align-items: center;
+    gap: inherit;
+}
+
+.homepage-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+@media (max-width: 1200px) {
+    .hvat-topbar {
+        grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+        height: auto;
+        gap: 6px 12px;
+        padding: 8px 12px;
+}
+
+    .topbar-left {
+        grid-column: 1 / -1;
+        gap: 8px;
+}
+
+    .tab-bar,
+    .tab-list {
+        flex-wrap: wrap;
+}
+
+    .topbar-right {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+}
+}
+
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.icon-button:hover {
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.topbar-menu {
+    position: relative;
+}
+
+.topbar-menu-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 260px;
+    background: var(--bg-surface-raised);
+}
+
+.menu-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 8px;
+}
+
+.menu-field-label {
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.menu-field .annotation-format-select {
+    width: 100%;
+}
+
+.menu-separator {
+    height: 1px;
+    margin: 4px 6px;
+    background: var(--border);
+}
+
+.menu-item,
+.menu-item-shell .thaw-button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    height: auto;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.menu-item:hover,
+.menu-item-shell .thaw-button:hover:not(:disabled) {
+    background: var(--bg-hover);
+}
+
+.topbar-menu-panel .thaw-button {
+    background: transparent;
+    border: 0;
+    color: var(--text-primary);
+}
+
+/* Connection state, shown under the filename in the top bar. */
+.status-connection {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.status-dot {
+    display: inline-block;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--text-muted);
+}
+
+.status-dot--online {
+    background: var(--success);
+    box-shadow: 0 0 0 3px var(--success-soft);
+}
+
+.status-dot--busy {
+    background: var(--warning);
+    animation: pulse 1s infinite;
+}
+
+.status-dot--error {
+    background: var(--danger);
+}
+
+/* Onboarding and empty state */
+.canvas-empty-state {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    /* The design's 24px hairline grid on the field canvas. */
+    background:
+        linear-gradient(
+                var(--stage-grid-line) 1px,
+                transparent 1px
+            )
+            0 0 / 24px 24px,
+        linear-gradient(
+                90deg,
+                var(--stage-grid-line) 1px,
+                transparent 1px
+            )
+            0 0 / 24px 24px,
+        var(--stage-bg);
+    pointer-events: none;
+}
+
+.canvas-empty-card {
+    border-radius: var(--radius-lg);
+    box-shadow: 0 18px 50px color-mix(in srgb, black 30%, transparent);
+}
+
+.canvas-empty-title {
+    margin-bottom: 8px;
+}
+
+.canvas-empty-steps {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.canvas-empty-steps li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.canvas-empty-steps li::before {
+    content: "";
+    border: 1px solid var(--border-strong);
+    flex: 0 0 auto;
+}
+
+.canvas-empty-steps li.done {
+    color: var(--text-secondary);
+}
+
+.canvas-empty-steps li.done::before {
+    border-color: var(--success);
+    background: var(--success);
+}
+
+/* Project connection form */
+.field-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.server-status-line {
+    display: flex;
+    align-items: center;
+}
+
+.server-hint {
+    margin: 0;
+}
+
+.server-workspace-storage {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.server-upload-status {
+    font-size: 13px;
+}
+
+.streaming-indicator {
+    bottom: 40px;
+}
+
+/* Shared form controls */
+.annotation-format-select,
+.settings-control select,
+.server-url-input,
+.upload-picker-subfolder-input {
+    background: var(--bg-app);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+}
+
+.annotation-format-select,
+.settings-control select {
+    height: 30px;
+    padding: 0 8px;
+}
+
+.annotation-format-select:focus,
+.settings-control select:focus,
+.server-url-input:focus,
+.upload-picker-subfolder-input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+}
+
+/* Sidebar and content surfaces */
+.hvat-sidebar,
+.hvat-right-sidebar {
+    background: var(--bg-surface);
+    border-color: var(--border);
+}
+
+.hvat-main {
+    background: var(--bg-app);
+}
+
+.hvat-downloads-main {
+    background: var(--bg-surface);
+}
+
+/* Instrument-panel micro-labels: uppercase, tracked, monospace. */
+.hvat-sidebar h3,
+.collapsible-title,
+.field-label,
+.menu-field-label,
+.shortcuts-dialog h3,
+.diagnostics-section h4 {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.zoom-value,
+.slider-row label {
+    font-variant-numeric: tabular-nums;
+}
+
+.collapsible-icon {
+    color: var(--text-muted);
+}
+
+.category-button,
+.annotation-item,
+.image-browser-item,
+.file-tree-item,
+.project-item,
+.image-item {
+    border-color: transparent;
+}
+
+.category-button:hover,
+.annotation-item:hover,
+.image-browser-item:hover,
+.file-tree-item:hover,
+.project-item:hover,
+.image-item:hover {
+    background: var(--bg-hover);
+}
+
+.category-button.selected,
+.annotation-item.selected,
+.image-browser-item.current,
+.file-tree-item.current,
+.project-item.selected {
+    background: var(--selection-soft);
+    border-color: var(--selection);
+    color: var(--text-primary);
+}
+
+.tool-hint,
+.settings-hint,
+.zoom-hint {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.annotation-details,
+.annotation-category,
+.file-tree-count,
+.image-browser-count,
+.image-browser-current-name {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.thumbnails-hint.small,
+.annotations-hint.small,
+.downloads-hint.small,
+.file-tree-hint.small {
+    color: var(--text-muted);
+}
+
+@media (max-width: 1100px) {
+    .topbar-info {
+        display: none;
+}
+
+    .hvat-sidebar {
+        width: 270px;
+        min-width: 270px;
+}
+
+    .hvat-right-sidebar {
+        width: 250px;
+        min-width: 250px;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+}
+}
+
+.topbar-dirty {
+    flex: 0 0 auto;
+    line-height: 1;
+}
+
+.sidebar-shortcuts {
+    display: grid;
+}
+
+.sidebar-shortcuts-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+}
+
+.shortcut-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.thaw-dialog .shortcuts-surface {
+    display: flex;
+    flex-direction: column;
+    width: min(1000px, calc(100% - 24px));
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    padding: clamp(12px, 1.5vw, 20px);
+}
+
+.shortcuts-surface .thaw-dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    max-height: none;
+}
+
+.shortcuts-surface :is(.thaw-dialog-title, .thaw-dialog-actions) {
+    flex: none;
+}
+
+.shortcuts-surface .thaw-dialog-actions {
+    align-self: flex-end;
+}
+
+.shortcuts-content {
+    min-height: 0;
+    overflow: auto;
+}
+
+.shortcuts-dialog {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 12px 20px;
+    line-height: 1.3;
+}
+
+.shortcuts-dialog h3 {
+    margin: 0 0 4px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.shortcut-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 2px 0;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.shortcut-keys {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.shortcut-keys kbd,
+.sidebar-shortcuts kbd {
+    display: inline-block;
+    min-width: 22px;
+    padding: 2px 5px;
+    background: var(--bg-surface-raised);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+    text-align: center;
+}
+
+.sidebar-shortcuts kbd {
+    min-width: 18px;
+    padding: 1px 3px;
+}
+
+.shortcut-action {
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: right;
+}
+
+.confirm-message {
+    max-width: 46ch;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.dialog-button {
+    cursor: pointer;
+}
+
+.annotation-details,
+.annotation-category,
+.download-item-error,
+.file-tree-hint.small,
+.file-tree-count,
+.project-count,
+.image-format,
+.image-browser-count,
+.image-browser-current-name {
+    font-size: 13px;
+}
+
+.category-edit-btn {
+    width: auto;
+    min-width: 42px;
+}
+
+.menu-field-hint {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* Keep Thaw dialogs and their controls on the application palette. */
+.thaw-dialog {
+    color-scheme: dark;
+}
+
+.thaw-dialog .thaw-dialog-surface {
+    color: var(--text-primary);
+}
+
+.thaw-dialog .thaw-input {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+.thaw-dialog .thaw-input:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* Keep the project tree from pushing the annotation tools below the fold. */
+.hvat-sidebar .collapsible-section:has(.project-panel) .collapsible-content {
+    max-height: 46vh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Persisted sidebar layout controls in the top bar. */
+.hvat-sidebar,
+.hvat-right-sidebar {
+    transition:
+        width 0.15s ease,
+        min-width 0.15s ease;
+}
+
+.hvat-content.sidebar-left-collapsed .hvat-sidebar {
+    display: none;
+}
+
+.hvat-content.sidebar-right-collapsed .hvat-right-sidebar {
+    display: none;
+}
+
+.status-sidebar-toggle {
+    font-size: 13px;
+}
+
+.status-sidebar-toggle[aria-pressed="true"] {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+}
+
+/* Feedback 2026-11-16: sidebar compactness and dark control contrast. */
+.hvat-sidebar .thaw-space {
+    /* Thaw writes gap inline; keep one owner for inter-row spacing. */
+    gap: 3px 12px !important;
+}
+
+.hvat-sidebar .slider-row {
+    margin-bottom: 0;
+}
+
+.hvat-sidebar .slider-row label {
+    margin-bottom: 2px;
+}
+
+.hvat-sidebar .collapsible-section {
+    margin-bottom: 4px;
+}
+
+.hvat-sidebar .collapsible-header {
+    min-height: 32px;
+    padding: 7px 4px;
+}
+
+.hvat-sidebar .collapsible-content {
+    padding: 4px 4px 6px;
+}
+
+.hvat-sidebar h3 {
+    margin: 0 0 6px;
+}
+
+.hvat-sidebar .sidebar-section {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+}
+
+/* Configured dark Thaw theme covers most controls; make the actual editable
+   field and action labels explicit so they cannot inherit light defaults. */
+.thaw-dialog .thaw-input input,
+.thaw-dialog .thaw-input textarea {
+    background: transparent;
+}
+
+.thaw-dialog .thaw-input input::placeholder,
+.thaw-dialog .thaw-input textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+/* Secondary dialog actions are text buttons; primary buttons take their own
+   on-accent text from Thaw's theme (forced light text made them 1:1 on paper). */
+.thaw-dialog .thaw-dialog-actions .thaw-button:not(.thaw-button--primary) {
+    color: var(--text-primary);
+}
+
+.sam-retry-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sam-retry-button {
+    padding: 2px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.sam-retry-button:hover,
+.sam-retry-button:focus-visible {
+    border-color: var(--accent);
+    color: var(--text-primary);
+    outline: 1px solid var(--accent);
+}
+
+/* The color-picker trigger paints the selected color behind its value text.
+   Add a small dark plate so bright swatches keep readable label contrast. */
+.thaw-dialog .thaw-color-picker-trigger__content {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    background-color: color-mix(in srgb, var(--bg-app) 72%, transparent) !important;
+    box-shadow: inset 0 0 0 100px color-mix(in srgb, black 35%, transparent);
+    /* Thaw writes an inline black/white label colour; the dark plate needs the
+       light label regardless, so this must win over the inline style. */
+    color: var(--text-primary) !important;
+    text-shadow: 0 1px 2px color-mix(in srgb, black 90%, transparent);
+}
+
+.annotation-overlay:focus {
+    outline: none;
+}
+
+.annotation-overlay:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+/* License, credits, About, and update surfaces. */
+.license-panel {
+    width: min(880px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+}
+
+.license-gate {
+    height: 100%;
+    overflow-y: auto;
+    padding: clamp(12px, 3vw, 24px);
+}
+
+.license-gate .license-panel {
+    margin-inline: auto;
+    padding: clamp(16px, 3vw, 24px);
+}
+
+.license-draft-notice {
+    color: var(--warning);
+}
+
+.license-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.license-checkbox-label {
+    display: flex;
+    flex: 1 1 300px;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    cursor: pointer;
+}
+
+.license-checkbox {
+    flex: none;
+    accent-color: var(--accent);
+}
+
+.license-accept {
+    padding: 8px 14px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.license-accept:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.license-tldr {
+    padding: 14px 16px;
+    font-family: var(--font-prose);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-app);
+    text-align: left;
+}
+
+.license-tldr h2 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+}
+
+.license-tldr-citation {
+    margin: 0;
+    padding: 8px 10px;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--text-primary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.license-tldr-compact .license-tldr-citation {
+    font-size: 13px;
+}
+
+.license-tldr-note {
+    margin: 10px 0 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.license-tldr a {
+    color: var(--accent-strong);
+}
+
+.license-tldr-compact {
+    margin-top: 18px;
+    padding: 12px 14px;
+}
+
+.license-tldr-compact h2 {
+    font-size: 0.9rem;
+}
+
+.canvas-empty-card .license-tldr {
+    pointer-events: auto;
+}
+
+.license-header h1,
+.about-title {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+}
+
+.license-header p,
+.about-subtitle {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.license-scroll {
+    height: clamp(140px, 40vh, 460px);
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-app);
+    line-height: 1.55;
+    min-height: 0;
+}
+
+.license-text {
+    overflow-wrap: anywhere;
+    font-family: var(--font-prose);
+}
+
+.license-links a,
+.license-review-note a,
+.credits-copy a,
+.hvat-document a,
+.about-third-party-notices {
+    color: var(--accent-strong);
+}
+
+.license-links,
+.credits-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.about-copy-citation,
+.about-download-cff,
+.about-download-bib,
+.about-check-updates,
+.update-banner-link,
+.update-dialog-link,
+.update-dialog-remind,
+.update-dialog-recovery {
+    padding: 7px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.credits-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.credits-title,
+.credits-citation-title {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.credits-copy {
+    color: var(--text-secondary);
+    font-family: var(--font-prose);
+}
+
+.credits-copy h1,
+.credits-copy h2,
+.credits-copy h3 {
+    margin: 0.8em 0 0.35em;
+    color: var(--text-primary);
+    font-size: 1.05rem;
+}
+
+.credits-copy p {
+    margin: 0 0 0.7em;
+}
+
+.hvat-document-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.hvat-document {
+    max-width: 72ch;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    font-family: var(--font-prose);
+    line-height: 1.55;
+}
+
+.hvat-document h1 {
+    margin: 0 0 0.75em;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+}
+
+.hvat-document h2,
+.hvat-document h3 {
+    margin: 1.2em 0 0.4em;
+    color: var(--text-primary);
+    font-size: 1.15rem;
+}
+
+.hvat-document p,
+.hvat-document ul {
+    margin: 0 0 0.7em;
+}
+
+.hvat-document ul {
+    padding-inline-start: 1.4em;
+}
+
+.hvat-document li + li {
+    margin-top: 0.35em;
+}
+
+.about-bibtex {
+    max-height: 220px;
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-app);
+    color: var(--text-primary);
+    white-space: pre-wrap;
+}
+
+.hvat-about-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.hvat-about-main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.hvat-about-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.about-header,
+.about-meta,
+.about-update-section {
+    margin-bottom: 20px;
+}
+
+.about-meta {
+    font-family: var(--font-prose);
+}
+
+.about-meta dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px 16px;
+}
+
+.about-meta dt {
+    color: var(--text-muted);
+}
+
+.about-meta dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.update-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: var(--accent-soft);
+    border-bottom: 1px solid var(--accent);
+    color: var(--text-primary);
+}
+
+.update-banner-text {
+    flex: 1;
+}
+
+.update-banner-dismiss {
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.update-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, black 65%, transparent);
+}
+
+.update-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(520px, calc(100% - 32px));
+    padding: 24px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+}
+
+.update-dialog h2,
+.update-dialog p {
+    margin: 0;
+}
+
+.update-dialog-version {
+    color: var(--text-secondary);
+}
+
+.update-dialog-link,
+.update-dialog-remind,
+.update-dialog-recovery {
+    align-self: flex-start;
+}
+
+.integrity-banner {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--danger);
+    background: var(--danger-soft);
+    color: var(--text-primary);
+}
+
+.server-reset-btn {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.license-review-page {
+    height: 100%;
+    overflow-y: auto;
+    padding: 24px 16px;
+}
+
+.license-review-scroll {
+    height: min(58vh, 620px);
+}
+
+.license-review-note {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.hvat-license-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.integrity-locked-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 32px;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.integrity-locked-content h2 {
+    margin: 0;
+}
+
+.integrity-locked-content p {
+    max-width: 620px;
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.integrity-recovery-export {
+    padding: 9px 16px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.integrity-locked-hint {
+    font-size: 0.9rem;
+}

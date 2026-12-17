@@ -12,7 +12,7 @@
 
 const SCOPE_PATH = self.location.pathname.replace(/\/sw\.js$/, "/");
 const CACHE_PREFIX = `hvat-${SCOPE_PATH.replace(/[^A-Za-z0-9]+/g, "-")}-`;
-const CACHE_NAME = `${CACHE_PREFIX}pages-3189402337-18910142505`;
+const CACHE_NAME = `${CACHE_PREFIX}pages-3214427721-19090040774`;
 const SHELL = ["./", "./index.html", "./manifest.json"];
 const ASSET_EXTENSIONS = [
     ".css",
@@ -86,22 +86,35 @@ self.addEventListener("fetch", (event) => {
     }
 
     if (request.mode === "navigate") {
-        event.respondWith(networkFirst(request));
+        event.respondWith(networkFirst(event, request));
         return;
     }
 
     if (isCacheableAsset(url.pathname)) {
-        event.respondWith(cacheFirst(request));
+        event.respondWith(cacheFirst(event, request));
     }
 });
 
-async function networkFirst(request) {
+/* Cache a copy of a successful response without holding back the page.
+ *
+ * The page streams the original while the copy is written in the background
+ * (kept alive by waitUntil). Awaiting the write before answering made the page
+ * wait for the whole download plus the cache write, and a reload that aborted
+ * the transfer rejected the write with an uncaught AbortError. A failed write
+ * only means the next load fetches the file again.
+ */
+function storeInBackground(event, cache, request, response) {
+    if (!response.ok) {
+        return;
+    }
+    event.waitUntil(cache.put(request, response.clone()).catch(() => {}));
+}
+
+async function networkFirst(event, request) {
     const cache = await caches.open(CACHE_NAME);
     try {
         const response = await fetch(request);
-        if (response.ok) {
-            await cache.put(request, response.clone());
-        }
+        storeInBackground(event, cache, request, response);
         return response;
     } catch (error) {
         const cached = await cache.match(request);
@@ -116,16 +129,14 @@ async function networkFirst(request) {
     }
 }
 
-async function cacheFirst(request) {
+async function cacheFirst(event, request) {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request);
     if (cached) {
         return cached;
     }
     const response = await fetch(request);
-    if (response.ok) {
-        await cache.put(request, response.clone());
-    }
+    storeInBackground(event, cache, request, response);
     return response;
 }
 

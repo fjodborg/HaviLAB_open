@@ -1,0 +1,240 @@
+/* ==========================================================================
+   sidebar.css — Sidebar shell, sections, sliders and band rows, tools, categories, lists.
+   Loaded after the files before it in index.html; do not reorder.
+   ========================================================================== */
+
+/* Sidebar */
+.hvat-sidebar {
+    width: 300px;
+    min-width: 300px;
+    flex: 0 0 auto;
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.sidebar-content {
+    flex: 1 1 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+    /* Be the containing block for absolutely positioned content (visually
+       hidden labels and hints), so it scrolls and clips with the panel
+       instead of stretching the page below the fold. */
+    position: relative;
+}
+
+.hvat-sidebar h3 {
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar-section {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Collapsible sections */
+.collapsible-section {
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.collapsible-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease;
+}
+
+.collapsible-icon {
+    width: 12px;
+    text-align: center;
+    transition: transform 0.15s ease;
+}
+
+.collapsible-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.collapsible-content {
+    overflow: hidden;
+    transition:
+        max-height 0.2s ease,
+        opacity 0.15s ease;
+}
+
+.collapsible-content.hidden {
+    display: none;
+}
+
+/* Band rows carry their spectral tint; the design colours each R/G/B row.
+   Thaw re-sets the progress variable on :hover and :active at (0,2,0), so the
+   (0,3,0) selector below keeps the tint in every state. */
+.slider-row[data-tint="r"] {
+    --slider-tint: var(--band-r);
+}
+
+.slider-row[data-tint="g"] {
+    --slider-tint: var(--band-g);
+}
+
+.slider-row[data-tint="b"] {
+    --slider-tint: var(--band-b);
+}
+
+.slider-row[data-tint] label {
+    color: var(--slider-tint);
+}
+
+.slider-row[data-tint] .thaw-slider {
+    --thaw-slider__progress--color: var(--slider-tint);
+}
+
+.slider-control .thaw-slider {
+    --thaw-slider__rail--color: var(--track);
+}
+
+.slider-control .thaw-slider__thumb {
+    box-shadow: none;
+}
+
+.slider-control .thaw-slider__thumb::before {
+    border: 0;
+}
+
+/* Category selector */
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.category-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.category-button {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding: 8px 12px;
+    background: var(--border);
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    color: var(--text-primary);
+    font-size: 14px;
+    text-align: left;
+    transition: all 0.15s ease;
+}
+
+.category-button:hover {
+    background: var(--bg-hover);
+}
+
+.category-button.selected {
+    border-color: var(--accent-pressed);
+    background: var(--bg-hover);
+}
+
+.category-edit-btn {
+    cursor: pointer;
+}
+
+.category-edit-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+/* Tool buttons */
+.tool-buttons {
+    flex-wrap: wrap;
+}
+
+/* File loader */
+.file-loader {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.file-loader-button {
+    display: inline-block;
+    padding: 10px 16px;
+    background: var(--accent-pressed);
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    text-align: center;
+    transition: background 0.15s ease;
+}
+
+.file-loader-button:hover {
+    background: var(--text-secondary);
+}
+
+.file-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.current-file {
+    color: var(--text-muted);
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Navigation controls */
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-btn {
+    padding: 6px 12px;
+    background: var(--border);
+    color: var(--text-primary);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+}
+
+.nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.nav-position {
+    color: var(--text-secondary);
+    font-size: 13px;
+    min-width: 60px;
+    text-align: center;
+}
