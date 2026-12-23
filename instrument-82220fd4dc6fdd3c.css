@@ -135,12 +135,6 @@
     overflow: hidden;
 }
 
-.topbar-filename {
-    max-width: 100%;
-    font-size: 13px;
-    color: var(--text-primary);
-}
-
 .topbar-info {
     font-size: 12px;
     letter-spacing: 0.06em;
@@ -404,6 +398,16 @@
     color: var(--text-primary);
 }
 
+.tool-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.tool-button:disabled:hover {
+    background: transparent;
+    color: var(--text-secondary);
+}
+
 .tool-button.active {
     border-left-color: var(--accent);
     color: var(--text-primary);
@@ -629,6 +633,14 @@
     gap: 4px;
 }
 
+.server-local-row {
+    display: flex;
+}
+
+.server-local-row .open-local-files-btn {
+    flex: 1 1 auto;
+}
+
 .hvat-sidebar .server-browser {
     gap: 4px;
 }
@@ -691,6 +703,7 @@
 .server-reset-btn,
 .nav-btn,
 .file-loader-button,
+.open-local-files-btn,
 .server-upload-btn,
 .zoom-btn {
     height: 26px;
@@ -712,6 +725,7 @@
 .server-reset-btn:hover,
 .nav-btn:hover:not(:disabled),
 .file-loader-button:hover,
+.open-local-files-btn:hover,
 .server-upload-btn:hover,
 .zoom-btn:hover {
     background: color-mix(in srgb, var(--text-primary) 5%, transparent);
@@ -974,6 +988,9 @@ input[type="checkbox"] {
     width: 12px;
     height: 12px;
     accent-color: var(--accent);
+    /* Border and focus outline follow `color`. Without this, a disabled
+       checkbox takes the browser's own grey, which is not a theme token. */
+    color: var(--text-muted);
 }
 
 * {
@@ -1042,11 +1059,21 @@ input.band-value:focus {
 }
 
 .hosted-auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: var(--accent);
     font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
+}
+
+.hosted-auth-brand::before {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: url("icons/icon.svg") center / contain no-repeat;
 }
 
 .hosted-auth-card h1 {

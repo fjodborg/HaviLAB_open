@@ -6,7 +6,7 @@ upstream notices. Build tools, tests, and first-party HaviLAB code are not liste
 
 ## License overview
 
-- MIT License (197)
+- MIT License (198)
 - Unicode License v3 (16)
 - Apache License 2.0 (6)
 - zlib License (5)
@@ -4268,6 +4268,7 @@ SOFTWARE.
 Used by:
 
 - tiff 0.10.3
+- tiff 0.11.3
 
 ```text
 MIT License

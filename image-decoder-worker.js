@@ -5,7 +5,7 @@ let wasm_bindgen = (function(exports) {
     }
 
     /**
-     * Entry point - called when WASM is initialized in the worker
+     * Entry point - called when WASM is initialized in the worker.
      */
     function start() {
         wasm.start();
@@ -14,6 +14,11 @@ let wasm_bindgen = (function(exports) {
     function __wbg_get_imports() {
         const import0 = {
             __proto__: null,
+            __wbg___wbindgen_boolean_get_4f1baf9a00be3c74: function(arg0) {
+                const v = arg0;
+                const ret = typeof(v) === 'boolean' ? v : undefined;
+                return isLikeNone(ret) ? 0xFFFFFF : ret ? 1 : 0;
+            },
             __wbg___wbindgen_debug_string_f249a2a76caa9a55: function(arg0, arg1) {
                 const ret = debugString(arg1);
                 const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_export, wasm.__wbindgen_export2);
@@ -42,6 +47,10 @@ let wasm_bindgen = (function(exports) {
             __wbg___wbindgen_throw_4c88d8bf264fd984: function(arg0, arg1) {
                 throw new Error(getStringFromWasm0(arg0, arg1));
             },
+            __wbg_buffer_aca05a93c046db1a: function(arg0) {
+                const ret = arg0.buffer;
+                return ret;
+            },
             __wbg_data_c7e5e8500f1bca2f: function(arg0) {
                 const ret = arg0.data;
                 return ret;
@@ -60,19 +69,38 @@ let wasm_bindgen = (function(exports) {
             __wbg_error_d1fc0193610e0e39: function(arg0) {
                 console.error(arg0);
             },
+            __wbg_from_eac91875c8a5ffa4: function(arg0) {
+                const ret = Array.from(arg0);
+                return ret;
+            },
             __wbg_get_2080c49015e35254: function() { return handleError(function (arg0, arg1) {
                 const ret = Reflect.get(arg0, arg1);
                 return ret;
             }, arguments); },
+            __wbg_get_unchecked_e6325ad374eff861: function(arg0, arg1) {
+                const ret = arg0[arg1 >>> 0];
+                return ret;
+            },
+            __wbg_instanceof_File_8b277b2875442560: function(arg0) {
+                let result;
+                try {
+                    result = arg0 instanceof File;
+                } catch (_) {
+                    result = false;
+                }
+                const ret = result;
+                return ret;
+            },
             __wbg_length_186163212ffe79c3: function(arg0) {
                 const ret = arg0.length;
                 return ret;
             },
-            __wbg_log_ff86bbb34c295e21: function(arg0) {
-                console.log(arg0);
+            __wbg_length_b03a0fabb109b1e9: function(arg0) {
+                const ret = arg0.length;
+                return ret;
             },
-            __wbg_new_37eb45aaf5eeb820: function() {
-                const ret = new Array();
+            __wbg_new_13de428334042d26: function(arg0) {
+                const ret = new Uint8Array(arg0);
                 return ret;
             },
             __wbg_new_bb74001155cb8ca8: function() {
@@ -83,20 +111,31 @@ let wasm_bindgen = (function(exports) {
                 const ret = new Object();
                 return ret;
             },
+            __wbg_new_f2c208823248a2e7: function() { return handleError(function () {
+                const ret = new FileReaderSync();
+                return ret;
+            }, arguments); },
             __wbg_new_from_slice_b8daf545a41c6aa0: function(arg0, arg1) {
                 const ret = new Uint8Array(getArrayU8FromWasm0(arg0, arg1));
+                return ret;
+            },
+            __wbg_of_027eb15371aac932: function(arg0) {
+                const ret = Array.of(arg0);
                 return ret;
             },
             __wbg_postMessage_408dcc1ee376f42d: function() { return handleError(function (arg0, arg1) {
                 arg0.postMessage(arg1);
             }, arguments); },
+            __wbg_postMessage_66ca6903a8743f39: function() { return handleError(function (arg0, arg1, arg2) {
+                arg0.postMessage(arg1, arg2);
+            }, arguments); },
             __wbg_prototypesetcall_13162965d1fe7aa3: function(arg0, arg1, arg2) {
                 Uint8Array.prototype.set.call(getArrayU8FromWasm0(arg0, arg1), arg2);
             },
-            __wbg_push_c9f4893fc209f768: function(arg0, arg1) {
-                const ret = arg0.push(arg1);
+            __wbg_readAsArrayBuffer_b7018416df375ab3: function() { return handleError(function (arg0, arg1) {
+                const ret = arg0.readAsArrayBuffer(arg1);
                 return ret;
-            },
+            }, arguments); },
             __wbg_set_2793479888329cb6: function() { return handleError(function (arg0, arg1, arg2) {
                 const ret = Reflect.set(arg0, arg1, arg2);
                 return ret;
@@ -104,6 +143,14 @@ let wasm_bindgen = (function(exports) {
             __wbg_set_onmessage_4565eb0ef03ee0f9: function(arg0, arg1) {
                 arg0.onmessage = arg1;
             },
+            __wbg_size_9d1084e29743663c: function(arg0) {
+                const ret = arg0.size;
+                return ret;
+            },
+            __wbg_slice_b94f88ac0a502e53: function() { return handleError(function (arg0, arg1, arg2) {
+                const ret = arg0.slice(arg1, arg2);
+                return ret;
+            }, arguments); },
             __wbg_stack_575c4e0918581b9c: function(arg0, arg1) {
                 const ret = arg1.stack;
                 const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_export, wasm.__wbindgen_export2);
@@ -129,7 +176,7 @@ let wasm_bindgen = (function(exports) {
             },
             __wbindgen_generic_0000000000000001: function(arg0, arg1) {
                 // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("MessageEvent")], shim_idx: 1, ret: Unit, inner_ret: Some(Unit) }, mutable: false }) -> Externref`.
-                const ret = makeClosure(arg0, arg1, __wasm_bindgen_func_elem_54);
+                const ret = makeClosure(arg0, arg1, __wasm_bindgen_func_elem_69);
                 return ret;
             },
             __wbindgen_generic_0000000000000002: function(arg0) {
@@ -157,8 +204,8 @@ let wasm_bindgen = (function(exports) {
         };
     }
 
-    function __wasm_bindgen_func_elem_54(arg0, arg1, arg2) {
-        wasm.__wasm_bindgen_func_elem_54(arg0, arg1, arg2);
+    function __wasm_bindgen_func_elem_69(arg0, arg1, arg2) {
+        wasm.__wasm_bindgen_func_elem_69(arg0, arg1, arg2);
     }
 
     function addToExternrefTable0(obj) {

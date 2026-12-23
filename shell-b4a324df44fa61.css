@@ -83,17 +83,6 @@ textarea {
     overflow: hidden;
 }
 
-.topbar-filename {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.topbar-filename--empty {
-    color: var(--text-muted);
-    font-style: italic;
-}
-
 .topbar-right {
     display: flex;
     align-items: center;
@@ -244,15 +233,6 @@ textarea {
     background: transparent;
     border: 0;
     color: var(--text-primary);
-}
-
-/* Connection state, shown under the filename in the top bar. */
-.status-connection {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--text-secondary);
-    font-size: 12px;
 }
 
 .status-dot {
@@ -759,12 +739,6 @@ textarea {
     color: var(--text-primary);
 }
 
-.sam-retry-hint {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
 .sam-retry-button {
     padding: 2px 8px;
     border: 1px solid var(--border-strong);
@@ -970,7 +944,8 @@ textarea {
 .about-check-updates,
 .update-banner-link,
 .update-dialog-link,
-.update-dialog-remind,
+.update-dialog-decline,
+.update-dialog-acknowledge,
 .update-dialog-recovery {
     padding: 7px 12px;
     border: 1px solid var(--border-strong);
@@ -1008,13 +983,6 @@ textarea {
 
 .credits-copy p {
     margin: 0 0 0.7em;
-}
-
-.hvat-document-content {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 24px;
 }
 
 .hvat-document {
@@ -1158,7 +1126,8 @@ textarea {
 }
 
 .update-dialog-link,
-.update-dialog-remind,
+.update-dialog-decline,
+.update-dialog-acknowledge,
 .update-dialog-recovery {
     align-self: flex-start;
 }

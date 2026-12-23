@@ -51,29 +51,30 @@
     --spectral-6: #6a5b8f;
 }
 
-/* Daylight — the default. Light chrome, light image stage, teal action accent. */
+/* Daylight — the default. Light chrome on the landing-page paper, light image
+   stage, HaviLAB blue action accent. */
 [data-theme="daylight"] {
     color-scheme: light;
-    --stage-bg: #e4e9ef;
-    --stage-grid: rgba(23, 34, 48, 0.1);
-    --stage-grid-line: rgba(23, 34, 48, 0.08);
-    --bg-app: #eef2f6;
-    --bg-header: #ffffff;
-    --bg-surface: #ffffff;
-    --bg-surface-raised: #f7f9fb;
-    --bg-hover: #eef3f8;
-    --border: #dde4ec;
-    --border-soft: #e8edf3;
-    --border-strong: #7a899d;
-    --track: #cbd5e1;
-    --text-primary: #172230;
-    --text-secondary: #344054;
-    --text-muted: #5f6b7a;
-    --text-disabled: #98a2b3;
-    --accent: #0b7d70;
-    --accent-strong: #08665b;
-    --accent-pressed: #064e45;
-    --accent-soft: rgba(11, 125, 112, 0.1);
+    --stage-bg: #e1eaea;
+    --stage-grid: rgba(24, 42, 54, 0.1);
+    --stage-grid-line: rgba(24, 42, 54, 0.08);
+    --bg-app: #eaf2f1;
+    --bg-header: #f8faf9;
+    --bg-surface: #f8faf9;
+    --bg-surface-raised: #f1f6f5;
+    --bg-hover: #e3eeed;
+    --border: #c9d8d8;
+    --border-soft: #dce7e6;
+    --border-strong: #6c8285;
+    --track: #c9d8d8;
+    --text-primary: #182a36;
+    --text-secondary: #2c404d;
+    --text-muted: #435967;
+    --text-disabled: #8fa1a8;
+    --accent: #165183;
+    --accent-strong: #0f3d65;
+    --accent-pressed: #0b2f4f;
+    --accent-soft: rgba(22, 81, 131, 0.1);
     --on-accent: #ffffff;
     --selection: #b45309;
     --selection-soft: rgba(180, 83, 9, 0.1);
@@ -86,7 +87,7 @@
     --band-g: #4d7c0f;
     --band-b: #0e7490;
     --annotation: #ff8a5c;
-    --topbar-rule: linear-gradient(90deg, #0b7d70, #22b8a6 55%, #f3ca7d);
+    --topbar-rule: linear-gradient(90deg, #165183, #1648bf 55%, #8fb3ff);
 }
 
 /* Graphite — neutral dark chrome with a blue action accent. */

@@ -956,11 +956,34 @@
 }
 
 .image-browser-tree {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    display: block;
+    position: relative;
     max-height: 200px;
     overflow-y: auto;
+}
+
+.image-browser-virtual-spacer {
+    position: relative;
+    width: 100%;
+}
+
+.image-browser-virtual-window {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.image-browser-virtual-window > .image-browser-item,
+.image-browser-virtual-window > .image-browser-folder {
+    height: 28px;
+    box-sizing: border-box;
+}
+
+.image-browser-virtual-window .image-browser-folder-header {
+    height: 28px;
+    box-sizing: border-box;
 }
 
 .image-browser-folder {
@@ -1192,4 +1215,87 @@
 
 .test-buttons .thaw-button:hover {
     background: var(--bg-hover);
+}
+
+/* Virtualised thumbnail grid (case 16): the scroll container holds a full
+   height spacer and an absolutely positioned visible window. */
+.thumbnails-grid {
+    display: block;
+    position: relative;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.thumbnails-virtual-spacer {
+    position: relative;
+    width: 100%;
+}
+
+.thumbnails-virtual-window {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-auto-rows: 96px;
+    column-gap: 8px;
+    row-gap: 0;
+}
+
+.thumbnails-virtual-window .thumbnail-item {
+    width: 72px;
+    height: 96px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.thumbnails-virtual-window .thumbnail-frame {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+}
+
+/* Files that are still uploading use the grid's own geometry: fixed 72px
+   columns with 8px gaps, so they show as many columns as the thumbnails. (An
+   inline-block tile with a right margin needs 8px more than the grid does, and
+   a 244px panel then fits two of them instead of three.) */
+.thumbnails-pending {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 72px);
+    grid-auto-rows: 96px;
+    column-gap: 8px;
+    row-gap: 0;
+}
+
+.thumbnails-pending .thumbnail-item--pending {
+    width: 72px;
+    height: 96px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.thumbnails-pending .thumbnail-frame {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+}
+
+/* Case 22: shown while a requested band layer is still loading. */
+.band-loading-indicator {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+    color: var(--text-secondary);
+    font-size: 12px;
+    pointer-events: none;
 }

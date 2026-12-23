@@ -57,22 +57,22 @@
         <!-- Stylesheet -->
         <!-- Stylesheet order is the cascade: add files here and in the same
              order in theme.test.rs's STYLES table. -->
-        <link rel="stylesheet" href="/HaviLAB_open/tokens-6f454a90be790ee9.css" integrity="sha384-DCcYdMJvNnj/pg8Lbd0KZoK6sdp7qyWw9OxU2mF/6Y6qW61n80vEmaKNF0qu/irF"/>
+        <link rel="stylesheet" href="/HaviLAB_open/tokens-6b0cc89e3e5bca03.css" integrity="sha384-qBq1W7RTC9CVx8Npc7RuTaiBwRTfhJ1wUjxcbQww8qQS92yQUVPQdsNb6fGUzM2x"/>
         <link rel="stylesheet" href="/HaviLAB_open/base-4dc8ddcfc2c81f9.css" integrity="sha384-fcP8x1uTe0G3cmffoG/WkH72vaL3Wg8qh7ZKwZFNdCLr5xqYIIneylv2THHSVB5U"/>
         <link rel="stylesheet" href="/HaviLAB_open/chrome-4b3034e9183a56cc.css" integrity="sha384-KTRThKbS6UIyz1NSvBAdGOZqJ+Ho1I+5+lW0eUJuaymNXcCvoUisESz+MoVvSjb+"/>
-        <link rel="stylesheet" href="/HaviLAB_open/sidebar-d1a125b329a25f79.css" integrity="sha384-P8ncuA6rIFVRygVxFSkCJAtUhUkILIfz7ZfQ2FZnoRhZJO5V/IttFB+jqBXp6HKa"/>
-        <link rel="stylesheet" href="/HaviLAB_open/stage-a50680b2464e9eaa.css" integrity="sha384-O5OTOaWFev92fvpSpUJZCbFI6TMeQV/OVFkhBnBeO2VDkR9dzvOAfkOeGt15FQog"/>
-        <link rel="stylesheet" href="/HaviLAB_open/panels-2cebc9e590f07546.css" integrity="sha384-915kZaVA/e4EIAMxnXSoT0FAoW9Du3zltN5IPJPDn3lJsfNZcjkFB0YjU1/oOLvs"/>
+        <link rel="stylesheet" href="/HaviLAB_open/sidebar-db736c7934127d21.css" integrity="sha384-1kLJYJLfK5tgFj6JQ/hWheGOM6/fDJQQ06QRNtI7cNxv5opNwsvFfKQGRFm3MevP"/>
+        <link rel="stylesheet" href="/HaviLAB_open/stage-4a68fb74ff8120a6.css" integrity="sha384-XRmsD5tvbO7+ErHMFTi0Da+FKjS9gScdK33NyCPXoanztDjka9Fyozdl52kbAWNI"/>
+        <link rel="stylesheet" href="/HaviLAB_open/panels-e020c601fa4055a6.css" integrity="sha384-JHiUK542GkPlrvQc/AE3ldm8a93HtaQzDlznM33N+fR4m2sC0V3cBI7Zndax+s4g"/>
         <link rel="stylesheet" href="/HaviLAB_open/dialogs-aeb641c5baafaddb.css" integrity="sha384-NRuprXzunxeBDJ5xqfQ/UH797cE7ZRP4xBX1ftuCsNlcKGhxdlZDaUmqFia6KIP/"/>
-        <link rel="stylesheet" href="/HaviLAB_open/shell-c64a940af863d280.css" integrity="sha384-TUwJn4GvJY78FfUPppVSaA3D47S4mq2mdYl0YqEl8txqucCtL8wv3lpGb1aH9vQV"/>
-        <link rel="stylesheet" href="/HaviLAB_open/instrument-d9f6970568073e9e.css" integrity="sha384-G7M0E3GxbOcxLGg0NNKBTW+HSLi4Kwvmoxn/WmB5geF4sBh3AME/XDUAv7bBHmqH"/>
-        <link rel="stylesheet" href="/HaviLAB_open/modern-f7806059b342ecf6.css" integrity="sha384-kUxUwiu0+TIfsH1dXa3cl1nsVzQVx999MH+jOM9kiKJG5EqHZ5Mi8nybN/ChJH27"/>
+        <link rel="stylesheet" href="/HaviLAB_open/shell-b4a324df44fa61.css" integrity="sha384-3LvG/hHH4500IWJxt9xwn/IET10ARARqsWx07genRVc6UqR6QENN4d+L0MA5TPoy"/>
+        <link rel="stylesheet" href="/HaviLAB_open/instrument-82220fd4dc6fdd3c.css" integrity="sha384-7MltNXsPtLemELYbzBc5v0F9UHVEOqdD9hVDTKw7falFePU3TOHWJ9aLsL9AWfVP"/>
+        <link rel="stylesheet" href="/HaviLAB_open/modern-7eb5caa08e57ee79.css" integrity="sha384-aAhSf/IjJ/X/HoF549gBg+LsU7R/AESAJYS8OryOOfA0K3GLZKd5dOPD8jZ2uZMx"/>
         <!-- Main application WASM (library target) -->
         <!-- wasm-opt disabled: older wasm-opt versions don't support bulk-memory operations -->
         
 <script type="module">
-import init, * as bindings from '/HaviLAB_open/hvat_leptos-9a08213436b5b148.js';
-const wasm = await init({ module_or_path: '/HaviLAB_open/hvat_leptos-9a08213436b5b148_bg.wasm' });
+import init, * as bindings from '/HaviLAB_open/hvat_leptos-a8314b4ca27a3171.js';
+const wasm = await init({ module_or_path: '/HaviLAB_open/hvat_leptos-a8314b4ca27a3171_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -84,7 +84,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
         <!-- Image decoder Web Worker (separate WASM binary for async image decoding) -->
         <!-- data-loader-shim creates an auto-generated wrapper that initializes the WASM module -->
         
-    <link rel="modulepreload" href="/HaviLAB_open/hvat_leptos-9a08213436b5b148.js" crossorigin="anonymous" integrity="sha384-9hp7x+nxfNqSXVp7hfbCp+Os0h/K3A3XoWLl3KJy4C36h3AWgELNEgBDXOV4u3Ly"><link rel="preload" href="/HaviLAB_open/hvat_leptos-9a08213436b5b148_bg.wasm" crossorigin="anonymous" integrity="sha384-BJYkH4Hh0Bzd+TDoRiy6Fxm9ZYFFH0qD47TaPI/MEQgyo+TQexNb6nUg7uuO/zn3" as="fetch" type="application/wasm"></head>
+    <link rel="modulepreload" href="/HaviLAB_open/hvat_leptos-a8314b4ca27a3171.js" crossorigin="anonymous" integrity="sha384-jXPtQWNoz1Ca6Uvrr9AlKGTmzDpkiPqokkZ2hsSzi7onFi6rjbKI5powMnt177vB"><link rel="preload" href="/HaviLAB_open/hvat_leptos-a8314b4ca27a3171_bg.wasm" crossorigin="anonymous" integrity="sha384-ou46gNH0Dpx8H8vzxBQU6m1T9yHLBb2F00KDT7d1z7lnaARuK4berZY2fDvkB4Rr" as="fetch" type="application/wasm"></head>
     <body>
         <div id="app" class="loading"></div>
     </body>
